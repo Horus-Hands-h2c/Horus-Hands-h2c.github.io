@@ -730,3 +730,14 @@ body.ar .footer__col a:hover{ text-decoration:underline; }
 .page-section .cards + .title,
 .page-section .checklist + .title{ margin-top:46px; }
 .page-section .title + .prose{ margin-top:0; }
+
+/* Mid-size laptops: the full menu plus the two header links do not fit
+   between 1000 and 1279px, so the menu tightens and the two extra links
+   move into the phone menu. Nothing is removed from the site. */
+@media (min-width:1000px) and (max-width:1279px){
+  .bar{ gap:16px; padding:0 12px 0 10px; }
+  .nav{ gap:16px; }
+  .nav a{ font-size:14px; letter-spacing:.03em; }
+  .header-actions{ display:none; }
+  .lang-pill{ margin-inline-start:0; }
+}
