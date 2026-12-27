@@ -741,3 +741,17 @@ body.ar .footer__col a:hover{ text-decoration:underline; }
   .header-actions{ display:none; }
   .lang-pill{ margin-inline-start:0; }
 }
+
+/* Featured photograph: the one photograph carried across from the original
+   Photography page, with its own caption and credit. */
+.photo-feature{ margin:0 auto; max-width:900px; }
+.photo-feature img{
+  display:block; width:100%; height:auto;
+  border:1px solid rgba(46,58,38,.22);
+  box-shadow:0 18px 40px rgba(28,32,20,.16);
+}
+.photo-feature figcaption{
+  margin:16px auto 0; max-width:640px;
+  font-family:var(--serif-body); font-size:16px; line-height:1.55;
+  letter-spacing:.02em; color:#5d5744; text-align:center;
+}
