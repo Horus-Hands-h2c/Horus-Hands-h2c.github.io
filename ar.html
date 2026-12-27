@@ -315,7 +315,7 @@
 
 <script>
 /* deep link: /#menu opens the phone menu (handy for screenshots and sharing) */
-if (location.hash === '#menu') {
+if (location.hash === '#menu' && window.matchMedia('(max-width: 999px)').matches) {
   var n = document.getElementById('mobile-nav'), b = document.querySelector('.menu-btn');
   if (n) n.classList.add('open');
   if (b) b.setAttribute('aria-expanded', 'true');
