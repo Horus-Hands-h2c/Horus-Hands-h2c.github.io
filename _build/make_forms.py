@@ -36,11 +36,11 @@ LANGS = {
         f_credit="Credit name to show",
         hint_credit="The name we publish under, if your work is published.",
         f_file="Attach your file (optional)",
-        hint_file="Up to 10MB in total for one submission.",
+        hint_file="JPG, PNG, GIF, WebP, HEIC, PDF, DOCX or plain text, up to 10MB for one file. Old .doc files are not accepted: send them as a link or save them as DOCX.",
         f_link="Link to larger files (optional)",
         hint_link="For anything over 10MB, paste a Drive or WeTransfer link.",
         consent="I confirm this work is mine, or that I have permission from the person who made it. The credit stays with me as I name it above. Sending it does not transfer ownership: it lets Horus Hands publish the work with that credit.",
-        privacy="Before you send: your message and any file you attach pass through FormSubmit, the service that delivers this form to the Horus Hands inbox. FormSubmit keeps the message text for 30 days in its archive. Attached files are not kept in that archive and cannot be retrieved through its API.",
+        privacy="Before you send: the details above and any file you attach go to the Horus Hands Google account. They are kept in a private Drive folder and delivered to the Horus Hands inbox. Sending is not publication: nothing is published unless we choose to publish it, and then under the credit name you gave.",
         btn="Send the contribution",
         subj="New contribution — Horus Hands",
         subj_contact="Message from the Horus Hands contact page",
@@ -69,11 +69,11 @@ LANGS = {
         f_credit="اسم النشر",
         hint_credit="الاسم الذي ننشر به العمل إن نُشر.",
         f_file="أرفق ملفك (اختياري)",
-        hint_file="حتى 10 ميجابايت في الإرسال الواحد.",
+        hint_file="JPG أو PNG أو GIF أو WebP أو HEIC أو PDF أو DOCX أو نص عادي، حتى 10 ميجابايت للملف الواحد. ملفات .doc القديمة غير مقبولة: أرسلها كرابط أو احفظها بصيغة DOCX.",
         f_link="رابط الملفات الكبيرة (اختياري)",
         hint_link="لأي ملف يتجاوز 10 ميجابايت، ضع رابط درايف أو ويت رانزفير.",
         consent="أؤكد أن هذا العمل من عملي، أو أن لديّ إذن من صاحبه. ويبقى ذكر اسمي كما كتبته أعلاه. إرسال العمل لا ينقل ملكيته: بل يمنح حورس هاندز حق نشره مع ذكر هذا الاسم.",
-        privacy="قبل الإرسال: رسالتك وأي ملف ترفقه يمرّان عبر FormSubmit، وهي الخدمة التي توصل هذا النموذج إلى بريد حورس هاندز. تحتفظ FormSubmit بنص الرسالة 30 يوماً في أرشيفها. أما الملفات المرفقة فلا تُحفظ في ذلك الأرشيف ولا يمكن استرجاعها عبر واجهتها.",
+        privacy="قبل الإرسال: البيانات أعلاه وأي ملف ترفقه تذهب إلى حساب حورس هاندز على جوجل. تُحفظ في مجلد خاص على درايف وتُسلَّم إلى بريد حورس هاندز. الإرسال ليس نشراً: لا يُنشر شيء إلا إذا اخترنا نشره، وحينها باسم النشر الذي كتبته.",
         btn="إرسال المساهمة",
         subj="مساهمة جديدة — حورس هاندز",
         subj_contact="رسالة من صفحة التواصل في حورس هاندز",
@@ -102,11 +102,11 @@ LANGS = {
         f_credit="Nom à afficher",
         hint_credit="Le nom sous lequel nous publions, si le travail est publié.",
         f_file="Joindre votre fichier (facultatif)",
-        hint_file="10 Mo au total pour un envoi.",
+        hint_file="JPG, PNG, GIF, WebP, HEIC, PDF, DOCX ou texte brut, jusqu'à 10 Mo pour un seul fichier. Les anciens fichiers .doc ne sont pas acceptés : envoyez-les en lien ou enregistrez-les en DOCX.",
         f_link="Lien vers des fichiers plus lourds (facultatif)",
         hint_link="Au-delà de 10 Mo, collez un lien Drive ou WeTransfer.",
         consent="Je confirme que ce travail est le mien, ou que j'ai l'autorisation de la personne qui l'a réalisé. Le crédit reste le mien, tel que je l'indique ci-dessus. L'envoi ne transfère pas la propriété : il permet à Horus Hands de publier le travail avec ce crédit.",
-        privacy="Avant d'envoyer : votre message et tout fichier joint passent par FormSubmit, le service qui achemine ce formulaire vers la boîte de Horus Hands. FormSubmit conserve le texte du message 30 jours dans ses archives. Les fichiers joints ne sont pas conservés dans ces archives et ne peuvent pas être récupérés via son API.",
+        privacy="Avant d'envoyer : les informations ci-dessus et tout fichier joint vont au compte Google de Horus Hands. Ils sont conservés dans un dossier privé de Drive et remis dans la boîte de Horus Hands. Envoyer n'est pas publier : rien n'est publié sauf si nous choisissons de le publier, et dans ce cas sous le nom de crédit que vous avez indiqué.",
         btn="Envoyer la contribution",
         subj="Nouvelle contribution — Horus Hands",
         subj_contact="Message depuis la page contact de Horus Hands",
@@ -135,11 +135,11 @@ LANGS = {
         f_credit="署名",
         hint_credit="作品发表时使用的名字。",
         f_file="附上您的文件（可选）",
-        hint_file="单次提交合计不超过 10MB。",
+        hint_file="JPG、PNG、GIF、WebP、HEIC、PDF、DOCX 或纯文本，单个文件不超过 10MB。旧版 .doc 文件不予接收：请提供链接或另存为 DOCX。",
         f_link="较大文件的链接（可选）",
         hint_link="超过 10MB 的文件，请粘贴 Drive 或 WeTransfer 链接。",
         consent="我确认本作品为我本人创作，或已获得作者许可。署名权仍归我，按上方填写的名字署名。提交并不转让所有权：它授权荷鲁斯之手以该署名发表作品。",
-        privacy="发送前请知悉：您的留言和所附文件会经过 FormSubmit，即把本表单送达荷鲁斯之手收件箱的服务。FormSubmit 会在其档案中保存留言文字 30 天。所附文件不会保存在该档案中，也无法通过其 API 取回。",
+        privacy="发送前请知悉：以上信息及所附文件会进入荷鲁斯之手的 Google 账户，保存在私密的 Drive 文件夹中，并送达荷鲁斯之手的收件箱。提交不等于发表：除非我们决定发表，否则不会公开；发表时使用您填写的署名。",
         btn="发送投稿",
         subj="新投稿 — 荷鲁斯之手",
         subj_contact="来自荷鲁斯之手联系页面的留言",
@@ -168,11 +168,11 @@ LANGS = {
         f_credit="যে নামে প্রকাশ হবে",
         hint_credit="কাজ প্রকাশিত হলে যে নামে আমরা তা প্রকাশ করব।",
         f_file="আপনার ফাইল সংযুক্ত করুন (ঐচ্ছিক)",
-        hint_file="একবার জমায় মোট ১০ মেগাবাইট পর্যন্ত।",
+        hint_file="JPG, PNG, GIF, WebP, HEIC, PDF, DOCX বা সাধারণ টেক্সট, একটি ফাইলে সর্বোচ্চ ১০ মেগাবাইট। পুরোনো .doc ফাইল গ্রহণ করা হয় না: লিংক দিন বা DOCX হিসেবে সংরক্ষণ করুন।",
         f_link="বড় ফাইলের লিংক (ঐচ্ছিক)",
         hint_link="১০ মেগাবাইটের বেশি হলে Drive বা WeTransfer লিংক দিন।",
         consent="আমি নিশ্চিত করছি এই কাজটি আমার নিজের, অথবা যিনি এটি তৈরি করেছেন তাঁর অনুমতি আমার আছে। স্বীকৃতি উপরে লেখা নামেই থাকবে। জমা দিলে মালিকানা হস্তান্তর হয় না: এটি হোরাস হ্যান্ডস-কে সেই স্বীকৃতিসহ কাজটি প্রকাশের অনুমতি দেয়।",
-        privacy="পাঠানোর আগে জেনে নিন: আপনার বার্তা এবং সংযুক্ত ফাইল FormSubmit-এর মধ্য দিয়ে যায়, যে সেবাটি এই ফর্মটি হোরাস হ্যান্ডস-এর ইনবক্সে পৌঁছায়। FormSubmit বার্তার লেখা ৩০ দিন তাদের সংগ্রহে রাখে। সংযুক্ত ফাইল সেই সংগ্রহে রাখা হয় না এবং তাদের API দিয়ে ফিরে পাওয়া যায় না।",
+        privacy="পাঠানোর আগে জেনে নিন: উপরের তথ্য এবং সংযুক্ত ফাইল হোরাস হ্যান্ডস-এর Google অ্যাকাউন্টে যায়। সেগুলো Drive-এর একটি ব্যক্তিগত ফোল্ডারে রাখা হয় এবং হোরাস হ্যান্ডস-এর ইনবক্সে পৌঁছে দেওয়া হয়। জমা দেওয়া মানে প্রকাশ নয়: আমরা প্রকাশ করার সিদ্ধান্ত নিলে তবেই প্রকাশিত হয়, এবং তখন আপনার দেওয়া নামেই।",
         btn="অবদান পাঠান",
         subj="নতুন অবদান — হোরাস হ্যান্ডস",
         subj_contact="হোরাস হ্যান্ডস যোগাযোগ পৃষ্ঠা থেকে বার্তা",
@@ -346,20 +346,20 @@ def submit_main(lang, s):
         f.append(row(s["f_name"], "s-name", "Name"))
         f.append(row(s["f_email"], "s-email", "Email", typ="email"))
         f.append('      <div class="form__row form__row--two">')
-        f.append(row(s["f_country"], "s-country", "Country").replace("\n      ", "\n        "))
-        f.append(row(s["f_city"], "s-city", "City").replace("\n      ", "\n        "))
+        f.append(row(s["f_country"], "s-country", "Country", required=False).replace("\n      ", "\n        "))
+        f.append(row(s["f_city"], "s-city", "City", required=False).replace("\n      ", "\n        "))
         f.append('      </div>')
         opts = "\n".join(f'          <option value="{esc(c)}">{esc(c)}</option>' for c in s["types"])
         f.append(f'''      <div class="form__row">
-        <label for="s-type">{esc(s['f_type'])} <span class="form__req">*</span></label>
-        <select id="s-type" name="Contribution type" required>
+        <label for="s-type">{esc(s['f_type'])}</label>
+        <select id="s-type" name="Contribution type">
           <option value="">—</option>
 {opts}
         </select>
       </div>''')
         f.append(row(s["f_title"], "s-title", "Title"))
         f.append(area(s["f_desc_sources"], "s-desc", "Description and sources", rows=8, hint=s["hint_desc_sources"]))
-        f.append(row(s["f_credit"], "s-credit", "Credit name", hint=s["hint_credit"]))
+        f.append(row(s["f_credit"], "s-credit", "Credit name", required=False, hint=s["hint_credit"]))
         f.append(row(s["f_file"], "s-file", "Attachment", typ="file", required=False, hint=s["hint_file"]))
         f.append(row(s["f_link"], "s-link", "File link", typ="url", required=False, hint=s["hint_link"]))
         f.append(f'''      <label class="form__check">
