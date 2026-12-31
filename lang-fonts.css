@@ -48,3 +48,20 @@ html[lang="zh-Hans"] .story__cat,
 html[lang="bn"] .story__cat,
 html[lang="zh-Hans"] .credit,
 html[lang="bn"] .credit{ letter-spacing:.02em; text-transform:none; }
+
+/* Chinese and Bengali are set solid: no tracking, no word spacing, and no
+   synthetic italic on the display headings (neither face has an italic, and a
+   slanted synthetic copy reads thin and cramped). */
+html[lang="zh"], html[lang="zh-Hans"], html[lang="bn"]{ word-spacing:0; }
+html[lang="zh"] *,
+html[lang="zh-Hans"] *,
+html[lang="bn"] *{ letter-spacing:0; word-spacing:0; }
+html[lang="zh"] .hero__title,
+html[lang="zh-Hans"] .hero__title,
+html[lang="bn"] .hero__title{ font-style:normal; font-weight:500; line-height:1.32; }
+html[lang="zh"] .title,
+html[lang="zh-Hans"] .title,
+html[lang="bn"] .title{ font-weight:600; line-height:1.28; }
+html[lang="zh"] .eyebrow,
+html[lang="zh-Hans"] .eyebrow,
+html[lang="bn"] .eyebrow{ text-transform:none; font-weight:500; }
