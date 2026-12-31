@@ -1,0 +1,287 @@
+/* =========================================================
+   Ask Horus — the assistant, inside the H2C site.
+   Built to the Ask Horus app's own layout, in the site's
+   palette (olive, gold, cream) so it reads as one product.
+   Prefix: .ah-
+   ========================================================= */
+
+/* ---- nav entry (sits with the other menu items) ---- */
+.ah-navlink{ display:inline-flex; align-items:center; gap:9px; }
+.ah-navlink .ah-navicon{
+  width:30px; height:30px; border-radius:4px;
+  object-fit:contain; flex:0 0 auto;
+}
+.mobile-nav .ah-navlink{ gap:10px; }
+.mobile-nav .ah-navlink .ah-navicon{ width:26px; height:26px; }
+
+/* ---- overlay shell ---- */
+.ah-overlay{
+  position:fixed; inset:0; z-index:120;
+  display:none; background:rgba(18,24,14,.62);
+}
+.ah-overlay.open{ display:flex; justify-content:flex-end; }
+
+.ah-panel{
+  display:flex; flex-direction:column;
+  width:min(470px,100%); height:100%;
+  background:var(--olive);
+  color:var(--cream);
+  box-shadow:-24px 0 70px rgba(0,0,0,.38);
+  overflow:hidden;
+}
+.ah-panel--page{
+  width:min(760px,100%); margin:0 auto; height:calc(100vh - 84px);
+  box-shadow:none; border:1px solid rgba(212,175,55,.22);
+  border-radius:18px 18px 0 0;
+}
+
+/* ---- header ---- */
+.ah-head{
+  display:flex; align-items:center; gap:12px;
+  padding:13px 16px 12px;
+  border-bottom:1px solid rgba(212,175,55,.22);
+  background:var(--olive);
+}
+.ah-mark{
+  width:44px; height:44px; border-radius:4px; flex:0 0 auto;
+  object-fit:contain;
+}
+.ah-headtext{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.ah-title{
+  font-family:var(--serif-head); font-weight:500;
+  font-size:23px; line-height:1.05; margin:0; color:var(--gold);
+  letter-spacing:.01em;
+}
+.ah-sub{
+  font-family:var(--sans); font-size:9px; font-weight:500;
+  letter-spacing:.19em; text-transform:uppercase;
+  color:rgba(212,175,55,.72); white-space:nowrap;
+}
+.ah-head .ah-spacer{ margin-inline-start:auto; }
+.ah-lang{
+  appearance:none; -webkit-appearance:none;
+  font-family:var(--sans); font-size:12px; font-weight:500;
+  color:var(--gold); background:#1f2919;
+  border:1px solid rgba(212,175,55,.45); border-radius:999px;
+  padding:6px 24px 6px 11px; cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(100% - 13px) 50%,calc(100% - 9px) 50%;
+  background-size:4px 4px,4px 4px; background-repeat:no-repeat;
+}
+.ah-iconbtn{
+  width:34px; height:34px; flex:0 0 auto; display:grid; place-items:center;
+  background:none; border:1px solid rgba(212,175,55,.35); border-radius:50%;
+  color:var(--gold); cursor:pointer; padding:0;
+}
+.ah-iconbtn:hover{ background:rgba(212,175,55,.1); }
+
+/* ---- conversation ---- */
+.ah-log{
+  flex:1 1 auto; overflow-y:auto; padding:16px 15px 6px;
+  display:flex; flex-direction:column; gap:13px;
+  scrollbar-width:thin;
+}
+.ah-log::-webkit-scrollbar{ width:8px; }
+.ah-log::-webkit-scrollbar-thumb{ background:rgba(212,175,55,.28); border-radius:8px; }
+
+.ah-welcome{
+  font-family:var(--sans); font-size:13.5px; line-height:1.65;
+  color:rgba(239,230,210,.72);
+  border:1px dashed rgba(212,175,55,.3); border-radius:14px;
+  padding:13px 15px;
+}
+
+.ah-q{
+  align-self:flex-end; max-width:86%;
+  background:#232d1c; border:1px solid rgba(212,175,55,.2);
+  border-radius:16px 16px 4px 16px;
+  padding:10px 14px; font-family:var(--sans); font-size:14.5px; line-height:1.55;
+  color:#f3ecdb;
+}
+.ah-a{
+  align-self:stretch;
+  background:var(--olive-card); border:1px solid rgba(212,175,55,.2);
+  border-radius:16px; padding:13px 15px 12px;
+  font-family:var(--sans); font-size:14.5px; line-height:1.62; color:#f0e8d6;
+}
+.ah-a .ah-body p{ margin:0 0 10px; }
+.ah-a .ah-body p:last-child{ margin-bottom:0; }
+.ah-a .ah-body ul{ margin:0 0 10px; padding-inline-start:20px; }
+.ah-a .ah-body li{ margin:2px 0; }
+
+.ah-conf{
+  display:flex; align-items:center; justify-content:flex-end; gap:6px;
+  font-family:var(--sans); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:rgba(212,175,55,.8); margin:0 0 8px;
+}
+.ah-dot{ width:7px; height:7px; border-radius:50%; background:var(--gold); }
+
+/* sources: numbered, gold title line with the domain under it */
+.ah-src{ margin-top:13px; border-top:1px solid rgba(212,175,55,.22); padding-top:11px; }
+.ah-src h4{
+  margin:0 0 7px; font-family:var(--sans); font-size:10px; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; color:rgba(212,175,55,.78);
+}
+.ah-src ol{ margin:0; padding-inline-start:17px; }
+.ah-src li{ margin:0 0 7px; font-family:var(--serif-body); font-size:15px; }
+.ah-src li:last-child{ margin-bottom:0; }
+.ah-src a{ color:var(--gold); text-decoration:none; }
+.ah-src a:hover{ text-decoration:underline; text-underline-offset:3px; }
+.ah-src .ah-dom{
+  display:block; font-family:var(--sans); font-size:11.5px;
+  color:rgba(239,230,210,.5); margin-top:1px;
+}
+
+.ah-meta{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin-top:12px;
+}
+.ah-copy{
+  font-family:var(--sans); font-size:11.5px; letter-spacing:.04em;
+  color:var(--gold); background:none; cursor:pointer;
+  border:1px solid rgba(212,175,55,.5); border-radius:999px; padding:5px 13px;
+}
+.ah-copy:hover{ background:rgba(212,175,55,.12); }
+.ah-updated{
+  font-family:var(--sans); font-size:11px; color:rgba(239,230,210,.45);
+}
+
+.ah-fu{ display:flex; flex-direction:column; gap:8px; align-self:stretch; }
+.ah-fu button{
+  text-align:start; font-family:var(--sans); font-size:13.5px;
+  color:rgba(239,230,210,.9); background:none; cursor:pointer;
+  border:1px solid rgba(212,175,55,.34); border-radius:999px;
+  padding:9px 16px;
+}
+.ah-fu button:hover{ border-color:var(--gold); color:var(--gold); }
+
+.ah-err{
+  align-self:stretch; border:1px solid rgba(212,175,55,.5);
+  background:rgba(120,60,20,.16); border-radius:14px;
+  padding:12px 14px; font-family:var(--sans); font-size:13.5px; line-height:1.55;
+  color:#f6e6cf;
+}
+.ah-err button{
+  margin-top:9px; font-family:var(--sans); font-size:12px;
+  color:var(--olive); background:var(--gold); border:0; border-radius:999px;
+  padding:6px 15px; cursor:pointer;
+}
+
+.ah-thinking{
+  align-self:flex-start; display:flex; align-items:center; gap:9px;
+  font-family:var(--sans); font-size:13px; color:rgba(212,175,55,.85);
+  padding:4px 2px;
+}
+.ah-thinking i{
+  width:6px; height:6px; border-radius:50%; background:var(--gold);
+  animation:ah-pulse 1.1s infinite ease-in-out;
+}
+.ah-thinking i:nth-child(2){ animation-delay:.16s; }
+.ah-thinking i:nth-child(3){ animation-delay:.32s; }
+@keyframes ah-pulse{ 0%,80%,100%{ opacity:.25; transform:scale(.8); } 40%{ opacity:1; transform:scale(1); } }
+
+/* ---- input bar ---- */
+.ah-form{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 13px 9px;
+  border-top:1px solid rgba(212,175,55,.22);
+  background:var(--olive);
+}
+.ah-input{
+  flex:1 1 auto; min-width:0;
+  font-family:var(--sans); font-size:15px; color:var(--cream);
+  background:#1f2919; border:1px solid rgba(212,175,55,.4);
+  border-radius:999px; padding:12px 17px;
+}
+.ah-input::placeholder{ color:rgba(239,230,210,.42); }
+.ah-input:focus{ outline:none; border-color:var(--gold); }
+.ah-send{
+  width:46px; height:46px; flex:0 0 auto; border:0; border-radius:50%;
+  background:var(--gold); color:var(--olive); cursor:pointer;
+  display:grid; place-items:center;
+}
+.ah-send:disabled{ opacity:.5; cursor:default; }
+.ah-note{
+  margin:0; padding:0 15px 7px; background:var(--olive);
+  font-family:var(--sans); font-size:11px; color:rgba(239,230,210,.45);
+  text-align:center;
+}
+
+/* ---- bottom bar, the app's four items ---- */
+.ah-bottom{
+  display:flex; justify-content:space-around; align-items:center;
+  padding:7px 4px 9px; background:#1c2517;
+  border-top:1px solid rgba(212,175,55,.18);
+}
+.ah-bottom a{
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  font-family:var(--sans); font-size:10.5px; letter-spacing:.02em;
+  color:rgba(239,230,210,.62); text-decoration:none; padding:2px 10px;
+}
+.ah-bottom a:hover{ color:var(--gold); }
+.ah-bottom a.on{ color:var(--gold); }
+.ah-bottom svg{ width:19px; height:19px; }
+
+/* ---- Arabic: mirror the chrome, keep the text right-to-left ---- */
+.ah-panel[dir="rtl"] .ah-log{ direction:ltr; }
+.ah-panel[dir="rtl"] .ah-q{ direction:rtl; border-radius:16px 16px 16px 4px; }
+.ah-panel[dir="rtl"] .ah-a,
+.ah-panel[dir="rtl"] .ah-welcome,
+.ah-panel[dir="rtl"] .ah-err,
+.ah-panel[dir="rtl"] .ah-fu button,
+.ah-panel[dir="rtl"] .ah-input{ direction:rtl; }
+.ah-panel[dir="rtl"] .ah-sub{ letter-spacing:0; font-size:10px; }
+.ah-panel[dir="rtl"] .ah-title{ font-family:"Amiri", var(--serif-head); font-size:25px; }
+.ah-panel[dir="rtl"] .ah-a,
+.ah-panel[dir="rtl"] .ah-q,
+.ah-panel[dir="rtl"] .ah-welcome,
+.ah-panel[dir="rtl"] .ah-err,
+.ah-panel[dir="rtl"] .ah-fu button,
+.ah-panel[dir="rtl"] .ah-input,
+.ah-panel[dir="rtl"] .ah-note,
+.ah-panel[dir="rtl"] .ah-bottom a,
+.ah-panel[dir="rtl"] .ah-copy,
+.ah-panel[dir="rtl"] .ah-src .ah-dom{ font-family:"IBM Plex Sans Arabic", var(--sans); }
+.ah-panel[dir="rtl"] .ah-src li{ font-family:"Amiri", var(--serif-body); font-size:16px; }
+.ah-panel[dir="rtl"] .ah-conf{ justify-content:flex-start; }
+.ah-panel[dir="rtl"] .ah-thinking{ align-self:flex-end; }
+
+/* ---- CJK and Bengali line heights ---- */
+.ah-panel[lang="zh"] .ah-a, .ah-panel[lang="zh"] .ah-q, .ah-panel[lang="zh"] .ah-welcome,
+.ah-panel[lang="bn"] .ah-a, .ah-panel[lang="bn"] .ah-q, .ah-panel[lang="bn"] .ah-welcome{
+  line-height:1.8;
+}
+
+/* ---- the standalone page (ask*.html) ---- */
+.ah-main{ padding:10px 12px 0; background:var(--cream); }
+.ah-standalone .site-header .bar{ margin-bottom:0; }
+
+@media (max-width:700px){
+  .ah-panel{ width:100%; }
+  .ah-panel--page{ height:calc(100vh - 84px); border-radius:0; border:0; }
+  .ah-title{ font-size:21px; }
+  .ah-a{ font-size:14px; }
+}
+
+/* The nav now carries one more item. Between 1000 and 1599px the bar needs a
+   little less air or the language pill falls off the right edge. Nothing is
+   removed and the type stays the same size on larger screens. */
+.ah-navlink span{ text-transform:none; letter-spacing:.02em; }
+@media (min-width:1000px) and (max-width:1599px){
+  .bar{ gap:14px; }
+  .nav{ gap:19px; }
+  .nav a{ font-size:15px; letter-spacing:.03em; }
+  .header-actions{ gap:16px; margin-inline-start:18px; }
+  .header-actions a{ font-size:15px; }
+}
+@media (max-width:999px){
+  .ah-navlink span{ text-transform:none; }
+}
+
+/* the standalone ask pages carry one link back to the site, gold on the olive bar */
+.ah-standalone-actions{ display:flex !important; align-items:center; margin-inline-start:auto !important; }
+.ah-standalone-actions a{
+  font-family:var(--serif-body); font-size:16px; letter-spacing:.03em;
+  color:var(--gold); text-decoration:none;
+}
+.ah-standalone-actions a:hover{ text-decoration:underline; text-underline-offset:4px; }
