@@ -38,3 +38,13 @@ html[lang="zh-Hans"] .title,
 html[lang="bn"] .title{ letter-spacing:0; }
 html[lang="zh-Hans"] .nav a{ font-size:15px; }
 html[lang="bn"] .nav a{ font-size:15.5px; }
+
+/* the eyebrow is set in small caps with wide tracking for Latin; in Chinese and
+   Bengali that tracking only pulls the characters apart */
+html[lang="zh-Hans"] .eyebrow,
+html[lang="zh"] .eyebrow,
+html[lang="bn"] .eyebrow{ letter-spacing:.02em; text-transform:none; }
+html[lang="zh-Hans"] .story__cat,
+html[lang="bn"] .story__cat,
+html[lang="zh-Hans"] .credit,
+html[lang="bn"] .credit{ letter-spacing:.02em; text-transform:none; }

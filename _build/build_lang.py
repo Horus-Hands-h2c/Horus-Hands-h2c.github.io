@@ -63,6 +63,9 @@ def main():
         slug = "index"
     text = pathlib.Path(src).read_text(encoding="utf-8")
     strings = json.loads(pathlib.Path(f"_build/strings_{lang}.json").read_text(encoding="utf-8"))
+    page_file = pathlib.Path(f"_build/strings_{lang}_{slug}.json")
+    if page_file.exists():
+        strings.update(json.loads(page_file.read_text(encoding="utf-8")))
 
     # 1. head: lang/dir, title, description, canonical, hreflang, assets
     text = text.replace('<html lang="en" dir="ltr">', f'<html lang="{lang}" dir="ltr">', 1)
@@ -94,10 +97,14 @@ def main():
             continue
         text = text.replace(en, tr)
     if missing:
-        print("NOT FOUND in page (left untranslated):")
-        for m in missing:
-            print("   -", m[:110])
-        sys.exit(1)
+        # keys that belong to another page of the same language: normal, ignore
+        page_keys = set(strings) - set(json.loads(pathlib.Path(f"_build/strings_{lang}.json").read_text(encoding="utf-8")))
+        bad = [m for m in missing if m in page_keys]
+        if bad:
+            print("PAGE STRINGS NOT FOUND:")
+            for m in bad:
+                print("   -", m[:110])
+            sys.exit(1)
 
     pathlib.Path(out).write_text(text, encoding="utf-8")
     print(f"wrote {out}")
