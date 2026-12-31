@@ -261,6 +261,11 @@
   .ah-panel--page{ height:calc(100vh - 84px); border-radius:0; border:0; }
   .ah-title{ font-size:21px; }
   .ah-a{ font-size:14px; }
+  /* The kicker is a full phrase in every language, and at phone width the longer
+     ones (French, German) run under the language pill if it is held on one line.
+     It wraps instead of clipping; the words are unchanged. */
+  .ah-sub{ white-space:normal; letter-spacing:.13em; font-size:8.5px; line-height:1.35; max-width:15ch; }
+  .ah-panel[dir="rtl"] .ah-sub{ max-width:18ch; }
 }
 
 /* The nav now carries one more item. Below 1800px the bar needs a little less
