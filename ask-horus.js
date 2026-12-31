@@ -20,7 +20,7 @@
 
   var T = {
     en: {
-      sub: 'YOUR EGYPT AI GUIDE', dir: 'ltr',
+      sub: 'YOUR GUIDE TO EGYPT\u2019S HISTORY', dir: 'ltr',
       welcome: 'Ask about Egypt\u2019s history, monuments, museums, and the people and places behind them. Every answer comes with its sources.',
       ph: 'Ask Horus anything about Egypt...', send: 'Send',
       thinking: 'Horus is thinking...', sources: 'SOURCES',
@@ -36,7 +36,7 @@
       home: 'index.html', history: 'history.html', photography: 'photography.html'
     },
     ar: {
-      sub: 'دليلك الذكي لمصر', dir: 'rtl',
+      sub: '\u062f\u0644\u064a\u0644\u0643 \u0644\u062a\u0627\u0631\u064a\u062e \u0645\u0635\u0631', dir: 'rtl',
       welcome: '\u0627\u0633\u0623\u0644 \u0639\u0646 \u062a\u0627\u0631\u064a\u062e \u0645\u0635\u0631 \u0648\u0622\u062b\u0627\u0631\u0647\u0627 \u0648\u0645\u062a\u0627\u062d\u0641\u0647\u0627\u060c \u0648\u0627\u0644\u0646\u0627\u0633 \u0648\u0627\u0644\u0623\u0645\u0627\u0643\u0646 \u0627\u0644\u0644\u064a \u0648\u0631\u0627\u0647\u0627. \u0643\u0644 \u0625\u062c\u0627\u0628\u0629 \u0645\u0639\u0627\u0647\u0627 \u0645\u0635\u0627\u062f\u0631\u0647\u0627.',
       ph: 'اسأل حورس عن أي حاجة في مصر...', send: 'إرسال',
       thinking: 'حورس بيفكر...', sources: 'المصادر',
@@ -52,7 +52,7 @@
       home: 'ar.html', history: 'ar-history.html', photography: 'ar-photography.html'
     },
     de: {
-      sub: 'DEIN KI-REISEF\u00dcHRER F\u00dcR \u00c4GYPTEN', dir: 'ltr',
+      sub: 'DEIN WEGWEISER DURCH \u00c4GYPTENS GESCHICHTE', dir: 'ltr',
       welcome: 'Frag nach Geschichte, Denkm\u00e4lern, Museen und den Menschen und Orten dahinter. Jede Antwort kommt mit ihren Quellen.',
       ph: 'Frag Horus alles \u00fcber \u00c4gypten...', send: 'Senden',
       thinking: 'Horus denkt nach...', sources: 'QUELLEN',
@@ -68,7 +68,7 @@
       home: 'index.html', history: 'history.html', photography: 'photography.html'
     },
     fr: {
-      sub: 'VOTRE GUIDE IA DE L\u2019\u00c9GYPTE', dir: 'ltr',
+      sub: 'VOTRE GUIDE DE L\u2019HISTOIRE DE L\u2019\u00c9GYPTE', dir: 'ltr',
       welcome: 'Posez une question sur l\u2019histoire, les monuments, les mus\u00e9es, et les gens et les lieux qui les entourent. Chaque r\u00e9ponse vient avec ses sources.',
       ph: 'Demandez \u00e0 Horus tout sur l\u2019\u00c9gypte...', send: 'Envoyer',
       thinking: 'Horus r\u00e9fl\u00e9chit...', sources: 'SOURCES',
@@ -84,7 +84,7 @@
       home: 'index.html', history: 'history.html', photography: 'photography.html'
     },
     zh: {
-      sub: '\u4f60\u7684\u57c3\u53ca AI \u5411\u5bfc', dir: 'ltr',
+      sub: '\u4f60\u7684\u57c3\u53ca\u5386\u53f2\u5411\u5bfc', dir: 'ltr',
       welcome: '\u53ef\u4ee5\u95ee\u57c3\u53ca\u7684\u5386\u53f2\u3001\u53e4\u8ff9\u3001\u535a\u7269\u9986\uff0c\u4ee5\u53ca\u5b83\u4eec\u80cc\u540e\u7684\u4eba\u4e0e\u5730\u65b9\u3002\u6bcf\u4e2a\u56de\u7b54\u90fd\u4f1a\u9644\u4e0a\u6765\u6e90\u3002',
       ph: '\u5411\u8377\u9c81\u65af\u63d0\u95ee\u4efb\u4f55\u5173\u4e8e\u57c3\u53ca\u7684\u95ee\u9898\u2026\u2026', send: '\u53d1\u9001',
       thinking: '\u8377\u9c81\u65af\u6b63\u5728\u601d\u8003\u2026\u2026', sources: '\u6765\u6e90',
@@ -100,7 +100,7 @@
       home: 'index.html', history: 'history.html', photography: 'photography.html'
     },
     bn: {
-      sub: '\u0986\u09aa\u09a8\u09be\u09b0 \u09ae\u09bf\u09b6\u09b0 \u098f\u0986\u0987 \u0997\u09be\u0987\u09a1', dir: 'ltr',
+      sub: '\u0986\u09aa\u09a8\u09be\u09b0 \u09ae\u09bf\u09b6\u09b0\u09c7\u09b0 \u0987\u09a4\u09bf\u09b9\u09be\u09b8 \u0997\u09be\u0987\u09a1', dir: 'ltr',
       welcome: '\u09ae\u09bf\u09b6\u09b0\u09c7\u09b0 \u0987\u09a4\u09bf\u09b9\u09be\u09b8, \u09b8\u09cd\u09ae\u09c3\u09a4\u09bf\u09b8\u09cd\u09a4\u09ae\u09cd\u09ad, \u099c\u09be\u09a6\u09c1\u0998\u09b0 \u098f\u09ac\u0982 \u09a4\u09be\u09b0 \u09aa\u09c7\u099b\u09a8\u09c7\u09b0 \u09ae\u09be\u09a8\u09c1\u09b7 \u0993 \u099c\u09be\u09df\u0997\u09be \u09a8\u09bf\u09df\u09c7 \u099c\u09bf\u099c\u09cd\u099e\u09be\u09b8\u09be \u0995\u09b0\u09c1\u09a8\u0964 \u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u0989\u09a4\u09cd\u09a4\u09b0\u09c7\u09b0 \u09b8\u0999\u09cd\u0997\u09c7 \u09b8\u09c2\u09a4\u09cd\u09b0 \u09a5\u09be\u0995\u09c7\u0964',
       ph: '\u09ae\u09bf\u09b6\u09b0 \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995\u09c7 \u09b9\u09cb\u09b0\u09be\u09b8\u0995\u09c7 \u09af\u09be \u0996\u09c1\u09b6\u09bf \u099c\u09bf\u099c\u09cd\u099e\u09be\u09b8\u09be \u0995\u09b0\u09c1\u09a8...', send: '\u09aa\u09be\u09a0\u09be\u09a8',
       thinking: '\u09b9\u09cb\u09b0\u09be\u09b8 \u09ad\u09be\u09ac\u099b\u09c7...', sources: '\u09b8\u09c2\u09a4\u09cd\u09b0',
