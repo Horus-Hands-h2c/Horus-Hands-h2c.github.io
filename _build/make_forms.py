@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+"""Build the Submit pages, the thank-you pages, and add the contact form.
+
+Run from the site root:  python3 _build/make_forms.py
+Idempotent: re-running rewrites the generated pages and skips a contact page
+that already carries the form.
+
+Endpoint: FormSubmit relay. Until the form is activated the action carries the
+plain inbox address; after activation replace ENDPOINT with the random alias
+FormSubmit issues and re-run.
+"""
+import html
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASE = "https://horus-hands-h2c.github.io"
+ENDPOINT = "https://formsubmit.co/horushands2025@gmail.com"  # -> alias after activation
+EMAIL = "horushands2025@gmail.com"
+
+LANGS = {
+    "en": dict(
+        hlang="en", dir="ltr", contact="contact.html", submit="submit.html", thanks="submitted.html",
+        title="Submit | Horus Hands (H2C)",
+        desc="Send an article or a photograph to Horus Hands. Every piece we publish names its country, its civilization and its source.",
+        eyebrow="Contribute", h1="Submit your work", sub="Articles and photographs",
+        intro=["Send an article or a photograph to Horus Hands. Every piece we publish names its country, its civilization and its source.",
+               "If a form does not suit you, email us at "],
+        or_email=".",
+        form_h="Contribution form",
+        f_name="Your name", f_email="Email", f_country="Country", f_city="City",
+        f_type="Contribution type", types=["History", "Photography"],
+        f_title="Title", f_desc_sources="Description and sources",
+        hint_desc_sources="Say what the work covers, and list its sources: books, papers, museum records, archives or sites.",
+        f_credit="Credit name to show",
+        hint_credit="The name we publish under, if your work is published.",
+        f_file="Attach your file (optional)",
+        hint_file="Up to 10MB in total for one submission.",
+        f_link="Link to larger files (optional)",
+        hint_link="For anything over 10MB, paste a Drive or WeTransfer link.",
+        consent="I confirm this work is mine, or that I have permission from the person who made it. The credit stays with me as I name it above. Sending it does not transfer ownership: it lets Horus Hands publish the work with that credit.",
+        privacy="Before you send: your message and any file you attach pass through FormSubmit, the service that delivers this form to the Horus Hands inbox. FormSubmit keeps the message text for 30 days in its archive. Attached files are not kept in that archive and cannot be retrieved through its API.",
+        btn="Send the contribution",
+        subj="New contribution — Horus Hands",
+        subj_contact="Message from the Horus Hands contact page",
+        thanks_title="Thank you | Horus Hands (H2C)",
+        thanks_h1="Thank you",
+        thanks_text="Your contribution is on its way to Horus Hands. If we publish it, we will name its country, its civilization, its source and your credit.",
+        thanks_back="Back to the site",
+        contact_form_h="Send a message",
+        f_message="Message", btn_contact="Send the message",
+        email_label="Email",
+        skip="Skip to content",
+    ),
+    "ar": dict(
+        hlang="ar", dir="rtl", contact="ar-contact.html", submit="ar-submit.html", thanks="ar-submitted.html",
+        title="أرسل عملك | حورس هاندز (H2C)",
+        desc="أرسل مقالاً أو صورة إلى حورس هاندز. كل عمل ننشره يذكر بلده وحضارته ومصدره.",
+        eyebrow="ساهم معنا", h1="أرسل عملك", sub="مقالات وصور",
+        intro=["أرسل مقالاً أو صورة إلى حورس هاندز. كل عمل ننشره يذكر بلده وحضارته ومصدره.",
+               "إن لم يناسبك النموذج، راسلنا على "],
+        or_email=".",
+        form_h="نموذج المساهمة",
+        f_name="اسمك", f_email="البريد الإلكتروني", f_country="الدولة", f_city="المدينة",
+        f_type="نوع المساهمة", types=["تاريخ", "تصوير"],
+        f_title="العنوان", f_desc_sources="الوصف والمصادر",
+        hint_desc_sources="اشرح ما يتناوله العمل، واذكر مصادره: الكتب والأبحاث وسجلات المتاحف والأرشيفات والمواقع.",
+        f_credit="اسم النشر",
+        hint_credit="الاسم الذي ننشر به العمل إن نُشر.",
+        f_file="أرفق ملفك (اختياري)",
+        hint_file="حتى 10 ميجابايت في الإرسال الواحد.",
+        f_link="رابط الملفات الكبيرة (اختياري)",
+        hint_link="لأي ملف يتجاوز 10 ميجابايت، ضع رابط درايف أو ويت رانزفير.",
+        consent="أؤكد أن هذا العمل من عملي، أو أن لديّ إذن من صاحبه. ويبقى ذكر اسمي كما كتبته أعلاه. إرسال العمل لا ينقل ملكيته: بل يمنح حورس هاندز حق نشره مع ذكر هذا الاسم.",
+        privacy="قبل الإرسال: رسالتك وأي ملف ترفقه يمرّان عبر FormSubmit، وهي الخدمة التي توصل هذا النموذج إلى بريد حورس هاندز. تحتفظ FormSubmit بنص الرسالة 30 يوماً في أرشيفها. أما الملفات المرفقة فلا تُحفظ في ذلك الأرشيف ولا يمكن استرجاعها عبر واجهتها.",
+        btn="إرسال المساهمة",
+        subj="مساهمة جديدة — حورس هاندز",
+        subj_contact="رسالة من صفحة التواصل في حورس هاندز",
+        thanks_title="شكراً لك | حورس هاندز (H2C)",
+        thanks_h1="شكراً لك",
+        thanks_text="وصلت مساهمتك إلى حورس هاندز. إن نشرناها فسنذكر بلدها وحضارتها ومصدرها واسمك.",
+        thanks_back="العودة إلى الموقع",
+        contact_form_h="أرسل رسالة",
+        f_message="الرسالة", btn_contact="إرسال الرسالة",
+        email_label="البريد الإلكتروني",
+        skip="تجاوز إلى المحتوى",
+    ),
+    "fr": dict(
+        hlang="fr", dir="ltr", contact="fr-contact.html", submit="fr-submit.html", thanks="fr-submitted.html",
+        title="Proposer votre travail | Horus Hands (H2C)",
+        desc="Envoyez un article ou une photographie à Horus Hands. Chaque publication indique son pays, sa civilisation et sa source.",
+        eyebrow="Contribuer", h1="Proposez votre travail", sub="Articles et photographies",
+        intro=["Envoyez un article ou une photographie à Horus Hands. Chaque publication indique son pays, sa civilisation et sa source.",
+               "Si le formulaire ne vous convient pas, écrivez-nous à "],
+        or_email=".",
+        form_h="Formulaire de contribution",
+        f_name="Votre nom", f_email="E-mail", f_country="Pays", f_city="Ville",
+        f_type="Type de contribution", types=["Histoire", "Photographie"],
+        f_title="Titre", f_desc_sources="Description et sources",
+        hint_desc_sources="Dites ce que le travail couvre et citez ses sources : ouvrages, articles scientifiques, registres de musées, archives ou sites.",
+        f_credit="Nom à afficher",
+        hint_credit="Le nom sous lequel nous publions, si le travail est publié.",
+        f_file="Joindre votre fichier (facultatif)",
+        hint_file="10 Mo au total pour un envoi.",
+        f_link="Lien vers des fichiers plus lourds (facultatif)",
+        hint_link="Au-delà de 10 Mo, collez un lien Drive ou WeTransfer.",
+        consent="Je confirme que ce travail est le mien, ou que j'ai l'autorisation de la personne qui l'a réalisé. Le crédit reste le mien, tel que je l'indique ci-dessus. L'envoi ne transfère pas la propriété : il permet à Horus Hands de publier le travail avec ce crédit.",
+        privacy="Avant d'envoyer : votre message et tout fichier joint passent par FormSubmit, le service qui achemine ce formulaire vers la boîte de Horus Hands. FormSubmit conserve le texte du message 30 jours dans ses archives. Les fichiers joints ne sont pas conservés dans ces archives et ne peuvent pas être récupérés via son API.",
+        btn="Envoyer la contribution",
+        subj="Nouvelle contribution — Horus Hands",
+        subj_contact="Message depuis la page contact de Horus Hands",
+        thanks_title="Merci | Horus Hands (H2C)",
+        thanks_h1="Merci",
+        thanks_text="Votre contribution est arrivée chez Horus Hands. Si nous la publions, nous indiquerons son pays, sa civilisation, sa source et votre crédit.",
+        thanks_back="Retour au site",
+        contact_form_h="Envoyez un message",
+        f_message="Message", btn_contact="Envoyer le message",
+        email_label="E-mail",
+        skip="Aller au contenu",
+    ),
+    "zh": dict(
+        hlang="zh-Hans", dir="ltr", contact="zh-contact.html", submit="zh-submit.html", thanks="zh-submitted.html",
+        title="投稿 | 荷鲁斯之手（H2C）",
+        desc="把文章或照片发送给荷鲁斯之手。我们发表的每一件作品都会注明其国家、文明与来源。",
+        eyebrow="参与投稿", h1="提交您的作品", sub="文章与摄影",
+        intro=["把文章或照片发送给荷鲁斯之手。我们发表的每一件作品都会注明其国家、文明与来源。",
+               "如果表单不便，请发邮件至 "],
+        or_email="。",
+        form_h="投稿表单",
+        f_name="您的姓名", f_email="电子邮箱", f_country="国家", f_city="城市",
+        f_type="投稿类型", types=["历史", "摄影"],
+        f_title="标题", f_desc_sources="说明与来源",
+        hint_desc_sources="说明作品涵盖的内容，并列出其来源：书籍、论文、博物馆记录、档案或网站。",
+        f_credit="署名",
+        hint_credit="作品发表时使用的名字。",
+        f_file="附上您的文件（可选）",
+        hint_file="单次提交合计不超过 10MB。",
+        f_link="较大文件的链接（可选）",
+        hint_link="超过 10MB 的文件，请粘贴 Drive 或 WeTransfer 链接。",
+        consent="我确认本作品为我本人创作，或已获得作者许可。署名权仍归我，按上方填写的名字署名。提交并不转让所有权：它授权荷鲁斯之手以该署名发表作品。",
+        privacy="发送前请知悉：您的留言和所附文件会经过 FormSubmit，即把本表单送达荷鲁斯之手收件箱的服务。FormSubmit 会在其档案中保存留言文字 30 天。所附文件不会保存在该档案中，也无法通过其 API 取回。",
+        btn="发送投稿",
+        subj="新投稿 — 荷鲁斯之手",
+        subj_contact="来自荷鲁斯之手联系页面的留言",
+        thanks_title="谢谢 | 荷鲁斯之手（H2C）",
+        thanks_h1="谢谢",
+        thanks_text="您的投稿已送达荷鲁斯之手。如果我们发表，将注明其国家、文明、来源以及您的署名。",
+        thanks_back="返回网站",
+        contact_form_h="发送消息",
+        f_message="留言", btn_contact="发送消息",
+        email_label="电子邮箱",
+        skip="跳到内容",
+    ),
+    "bn": dict(
+        hlang="bn", dir="ltr", contact="bn-contact.html", submit="bn-submit.html", thanks="bn-submitted.html",
+        title="আপনার কাজ জমা দিন | হোরাস হ্যান্ডস (H2C)",
+        desc="হোরাস হ্যান্ডস-এ একটি নিবন্ধ বা ছবি পাঠান। আমরা যা প্রকাশ করি, তার প্রতিটিতে দেশ, সভ্যতা ও সূত্র উল্লেখ থাকে।",
+        eyebrow="অবদান রাখুন", h1="আপনার কাজ জমা দিন", sub="নিবন্ধ ও ছবি",
+        intro=["হোরাস হ্যান্ডস-এ একটি নিবন্ধ বা ছবি পাঠান। আমরা যা প্রকাশ করি, তার প্রতিটিতে দেশ, সভ্যতা ও সূত্র উল্লেখ থাকে।",
+               "ফর্ম সুবিধাজনক না হলে ইমেইল করুন "],
+        or_email="।",
+        form_h="অবদান ফর্ম",
+        f_name="আপনার নাম", f_email="ইমেইল", f_country="দেশ", f_city="শহর",
+        f_type="অবদানের ধরন", types=["ইতিহাস", "ফটোগ্রাফি"],
+        f_title="শিরোনাম", f_desc_sources="বিবরণ ও সূত্র",
+        hint_desc_sources="কাজটি কী নিয়ে, তা লিখুন এবং তার সূত্র দিন: বই, গবেষণাপত্র, জাদুঘরের নথি, সংগ্রহশালা বা ওয়েবসাইট।",
+        f_credit="যে নামে প্রকাশ হবে",
+        hint_credit="কাজ প্রকাশিত হলে যে নামে আমরা তা প্রকাশ করব।",
+        f_file="আপনার ফাইল সংযুক্ত করুন (ঐচ্ছিক)",
+        hint_file="একবার জমায় মোট ১০ মেগাবাইট পর্যন্ত।",
+        f_link="বড় ফাইলের লিংক (ঐচ্ছিক)",
+        hint_link="১০ মেগাবাইটের বেশি হলে Drive বা WeTransfer লিংক দিন।",
+        consent="আমি নিশ্চিত করছি এই কাজটি আমার নিজের, অথবা যিনি এটি তৈরি করেছেন তাঁর অনুমতি আমার আছে। স্বীকৃতি উপরে লেখা নামেই থাকবে। জমা দিলে মালিকানা হস্তান্তর হয় না: এটি হোরাস হ্যান্ডস-কে সেই স্বীকৃতিসহ কাজটি প্রকাশের অনুমতি দেয়।",
+        privacy="পাঠানোর আগে জেনে নিন: আপনার বার্তা এবং সংযুক্ত ফাইল FormSubmit-এর মধ্য দিয়ে যায়, যে সেবাটি এই ফর্মটি হোরাস হ্যান্ডস-এর ইনবক্সে পৌঁছায়। FormSubmit বার্তার লেখা ৩০ দিন তাদের সংগ্রহে রাখে। সংযুক্ত ফাইল সেই সংগ্রহে রাখা হয় না এবং তাদের API দিয়ে ফিরে পাওয়া যায় না।",
+        btn="অবদান পাঠান",
+        subj="নতুন অবদান — হোরাস হ্যান্ডস",
+        subj_contact="হোরাস হ্যান্ডস যোগাযোগ পৃষ্ঠা থেকে বার্তা",
+        thanks_title="ধন্যবাদ | হোরাস হ্যান্ডস (H2C)",
+        thanks_h1="ধন্যবাদ",
+        thanks_text="আপনার অবদান হোরাস হ্যান্ডস-এ পৌঁছেছে। প্রকাশ করলে আমরা তার দেশ, সভ্যতা, সূত্র ও আপনার নাম উল্লেখ করব।",
+        thanks_back="সাইটে ফিরে যান",
+        contact_form_h="বার্তা পাঠান",
+        f_message="বার্তা", btn_contact="বার্তা পাঠান",
+        email_label="ইমেইল",
+        skip="বিষয়বস্তুতে যান",
+    ),
+}
+
+ORDER = ["en", "ar", "fr", "zh", "bn"]
+HLANG = {"en": "en", "ar": "ar", "fr": "fr", "zh": "zh-Hans", "bn": "bn"}
+
+
+def esc(t):
+    return html.escape(t, quote=True)
+
+
+def head(lang, s, kind):
+    page = s["submit"] if kind == "submit" else s["thanks"]
+    if kind == "submit":
+        title, desc = s["title"], s["desc"]
+        alts = [(HLANG[l], LANGS[l]["submit"]) for l in ORDER]
+        xdef = LANGS["en"]["submit"]
+    else:
+        title, desc = s["thanks_title"], s["thanks_text"]
+        alts = [(HLANG[l], LANGS[l]["thanks"]) for l in ORDER]
+        xdef = LANGS["en"]["thanks"]
+    alt_lines = "\n".join(f'<link rel="alternate" hreflang="{hl}" href="{BASE}/{f}">' for hl, f in alts)
+    return f"""<!doctype html>
+<html lang="{s['hlang']}" dir="{s['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="theme-color" content="#2e3a26">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{BASE}/hero-khufu-wide.jpg">
+<meta property="og:url" content="{BASE}/{page}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{BASE}/{page}">
+{alt_lines}
+<link rel="alternate" hreflang="x-default" href="{BASE}/{xdef}">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lang-menu.css">
+<link rel="stylesheet" href="ask-horus.css">
+</head>"""
+
+
+def shell(lang, s, main_html, kind):
+    contact = (ROOT / s["contact"]).read_text(encoding="utf-8")
+    body_tag = re.search(r"<body[^>]*>", contact).group(0)
+    header = re.search(r"<header class=\"site-header\">.*?</header>", contact, re.S).group(0)
+    footer = re.search(r"<footer class=\"site-footer\">.*?</footer>", contact, re.S).group(0)
+
+    targets = {LANGS[l]["contact"]: (LANGS[l]["submit"] if kind == "submit" else LANGS[l]["thanks"]) for l in ORDER}
+    for old, new in targets.items():
+        header = header.replace(f'href="{old}"', f'href="{new}"')
+    page = s["submit"] if kind == "submit" else s["thanks"]
+    header = header.replace(' aria-current="page"', "")
+    header = re.sub(rf'(<a href="{re.escape(page)}")', r'\1 aria-current="page"', header, count=1)
+
+    return "\n".join([
+        head(lang, s, kind),
+        body_tag,
+        f'<a class="skip" href="#main">{esc(s["skip"])}</a>',
+        header,
+        '<main id="main">',
+        main_html,
+        "</main>",
+        footer,
+        '<script src="lang-menu.js" defer></script>',
+        '<script src="ask-horus.js?v=20261231" defer></script>',
+        "</body>",
+        "</html>",
+        "",
+    ])
+
+
+def row(label, field_id, name, typ="text", required=True, hint=None):
+    req = ' <span class="form__req">*</span>' if required else ""
+    r = ' required' if required else ""
+    out = (f'      <div class="form__row">\n'
+           f'        <label for="{field_id}">{esc(label)}{req}</label>\n'
+           f'        <input id="{field_id}" type="{typ}" name="{name}"{r}>\n')
+    if hint:
+        out += f'        <p class="form__hint">{esc(hint)}</p>\n'
+    out += "      </div>\n"
+    return out
+
+
+def area(label, field_id, name, required=True, hint=None, rows=6):
+    req = ' <span class="form__req">*</span>' if required else ""
+    r = ' required' if required else ""
+    out = (f'      <div class="form__row">\n'
+           f'        <label for="{field_id}">{esc(label)}{req}</label>\n'
+           f'        <textarea id="{field_id}" name="{name}" rows="{rows}"{r}></textarea>\n')
+    if hint:
+        out += f'        <p class="form__hint">{esc(hint)}</p>\n'
+    out += "      </div>\n"
+    return out
+
+
+def hidden_fields(s, subject):
+    return f"""      <input type="hidden" name="_subject" value="{esc(subject)}">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="{BASE}/{s['thanks']}">
+      <input type="hidden" name="_replyto" value="">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">"""
+
+
+def submit_main(lang, s):
+    f = []
+    f.append(f'    <h2 class="title">{esc(s["form_h"])}</h2>\n    <div class="rule"></div>')
+    f.append(f'''    <form class="form form-card" action="{ENDPOINT}" method="POST" enctype="multipart/form-data"
+          onsubmit="this.elements['_replyto'].value=this.elements['Email'].value;">
+{hidden_fields(s, s['subj'])}''')
+    f.append(row(s["f_name"], "s-name", "Name"))
+    f.append(row(s["f_email"], "s-email", "Email", typ="email"))
+    f.append('      <div class="form__row form__row--two">')
+    f.append(row(s["f_country"], "s-country", "Country").replace("\n      ", "\n        "))
+    f.append(row(s["f_city"], "s-city", "City").replace("\n      ", "\n        "))
+    f.append('      </div>')
+    opts = "\n".join(f'          <option value="{esc(c)}">{esc(c)}</option>' for c in s["types"])
+    f.append(f'''      <div class="form__row">
+        <label for="s-type">{esc(s['f_type'])} <span class="form__req">*</span></label>
+        <select id="s-type" name="Contribution type" required>
+          <option value="">—</option>
+{opts}
+        </select>
+      </div>''')
+    f.append(row(s["f_title"], "s-title", "Title"))
+    f.append(area(s["f_desc_sources"], "s-desc", "Description and sources", rows=8, hint=s["hint_desc_sources"]))
+    f.append(row(s["f_credit"], "s-credit", "Credit name", hint=s["hint_credit"]))
+    f.append(row(s["f_file"], "s-file", "Attachment", typ="file", required=False, hint=s["hint_file"]))
+    f.append(row(s["f_link"], "s-link", "File link", typ="url", required=False, hint=s["hint_link"]))
+    f.append(f'''      <label class="form__check">
+        <input type="checkbox" name="Consent" value="confirmed" required>
+        <span>{esc(s['consent'])}</span>
+      </label>
+      <p class="form__privacy">{esc(s['privacy'])}</p>
+      <div class="form__actions">
+        <button class="btn" type="submit">{esc(s['btn'])}</button>
+      </div>
+    </form>''')
+
+    intro = s["intro"][0] + " " + s["intro"][1] + f'<a href="mailto:{EMAIL}">{EMAIL}</a>' + s["or_email"]
+    return "\n".join([
+        '<section class="page-hero">',
+        '<div class="wrap">',
+        f'<p class="eyebrow">{esc(s["eyebrow"])}</p><h1>{esc(s["h1"])}</h1>',
+        f'<p class="page-hero__sub">{esc(s["sub"])}</p>',
+        '<div class="rule"></div>',
+        '</div>',
+        '</section>',
+        '<section class="page-section page-section--olive">',
+        '<div class="wrap">',
+        f'<div class="prose"><p>{intro}</p></div>',
+        *f,
+        '</div>',
+        '</section>',
+    ])
+
+
+def thanks_main(lang, s):
+    return "\n".join([
+        '<section class="page-hero">',
+        '<div class="wrap">',
+        f'<h1>{esc(s["thanks_h1"])}</h1>',
+        '<div class="rule"></div>',
+        '</div>',
+        '</section>',
+        '<section class="page-section page-section--olive">',
+        '<div class="wrap">',
+        f'<div class="prose"><p>{esc(s["thanks_text"])}</p>'
+        f'<p><a class="btn" href="index.html">{esc(s["thanks_back"])}</a></p></div>',
+        '</div>',
+        '</section>',
+    ])
+
+
+def contact_form(lang, s):
+    f = [f'<h2 class="title">{esc(s["contact_form_h"])}</h2>', '<div class="rule"></div>',
+         f'''<form class="form form-card" action="{ENDPOINT}" method="POST"
+      onsubmit="this.elements['_replyto'].value=this.elements['Email'].value;">
+{hidden_fields(s, s['subj_contact'])}''']
+    f.append(row(s["f_name"], "c-name", "Name"))
+    f.append(row(s["f_email"], "c-email", "Email", typ="email"))
+    f.append(area(s["f_message"], "c-message", "Message", rows=6))
+    f.append(f'''  <p class="form__privacy">{esc(s['privacy'])}</p>
+  <div class="form__actions">
+    <button class="btn" type="submit">{esc(s['btn_contact'])}</button>
+  </div>
+</form>''')
+    return "\n".join(f)
+
+
+def patch_contact(lang, s):
+    path = ROOT / s["contact"]
+    h = path.read_text(encoding="utf-8")
+    changed = False
+    card = (f'<div class="contact-card"><h3>{esc(s["email_label"])}</h3>'
+            f'<a href="mailto:{EMAIL}">{EMAIL}</a></div>')
+    if f'mailto:{EMAIL}' not in h:
+        h = h.replace('</div></div><div class="prose">', card + '</div></div><div class="prose">', 1)
+        changed = True
+    if 'name="_subject"' not in h:
+        block = contact_form(lang, s)
+        h = h.replace('</div>\n\n</div>\n</section>', '</div>\n' + block + '\n\n</div>\n</section>', 1)
+        changed = True
+    if changed:
+        path.write_text(h, encoding="utf-8")
+    return changed
+
+
+def main():
+    for lang in ORDER:
+        s = LANGS[lang]
+        (ROOT / s["submit"]).write_text(shell(lang, s, submit_main(lang, s), "submit"), encoding="utf-8")
+        (ROOT / s["thanks"]).write_text(shell(lang, s, thanks_main(lang, s), "thanks"), encoding="utf-8")
+        print("built", s["submit"], "and", s["thanks"])
+        print("  contact patched:", patch_contact(lang, s))
+
+
+if __name__ == "__main__":
+    main()

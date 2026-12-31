@@ -769,3 +769,38 @@ body.ar .footer__col a:hover{ text-decoration:underline; }
   .story{ flex:0 0 100%; }
   .story__dots{ display:flex; }
 }
+
+/* ---- Forms: submit, contact ---- */
+.form{ display:grid; gap:20px; max-width:780px; margin-top:30px; }
+.form__row{ display:grid; gap:8px; }
+.form__row--two{ grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:640px){ .form__row--two{ grid-template-columns:1fr; } }
+.form label{ font-size:15px; letter-spacing:.03em; color:#e9e0cc; }
+.form input[type="text"],.form input[type="email"],.form input[type="url"],
+.form select,.form textarea{
+  width:100%; padding:13px 15px; font-family:inherit; font-size:17px; line-height:1.5;
+  color:#1c1b19; background:#f6f1e6; border:1px solid rgba(212,175,55,.45); border-radius:10px;
+}
+.form textarea{ min-height:170px; resize:vertical; }
+.form input[type="file"]{ font-size:15px; color:#e9e0cc; }
+.form input[type="file"]::file-selector-button{
+  font-family:inherit; font-size:15px; padding:10px 18px; margin-right:12px; cursor:pointer;
+  color:#1c1b19; background:#d4af37; border:0; border-radius:8px;
+}
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible{
+  outline:2px solid #d4af37; outline-offset:2px;
+}
+.form__hint{ font-size:14px; line-height:1.5; color:#cfc6b0; }
+.form__check{ display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.5; color:#e9e0cc; }
+.form__check input{ width:20px; height:20px; margin-top:3px; flex:0 0 auto; accent-color:#d4af37; }
+.form__req{ color:#d4af37; }
+.form__actions{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:4px; }
+.hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.form--light label,.form--light .form__hint,.form--light .form__check{ color:#3b3a31; }
+.form-card{ background:rgba(28,27,25,.16); border:1px solid rgba(212,175,55,.28); border-radius:16px; padding:26px 22px; }
+.page-section--cream .form-card{ background:#fffdf6; border-color:rgba(46,58,38,.18); }
+.form__privacy{
+  font-size:14px; line-height:1.6; color:#cfc6b0; border-top:1px solid rgba(212,175,55,.28);
+  padding-top:14px; margin:4px 0 0;
+}
+.form--light .form__privacy{ color:#5b5a4f; }
