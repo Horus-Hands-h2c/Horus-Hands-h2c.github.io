@@ -235,12 +235,16 @@ def shell(lang, s, main_html, kind):
     header = re.search(r"<header class=\"site-header\">.*?</header>", contact, re.S).group(0)
     footer = re.search(r"<footer class=\"site-footer\">.*?</footer>", contact, re.S).group(0)
 
+    # rewrite only the language switcher, never the site menu
     targets = {LANGS[l]["contact"]: (LANGS[l]["submit"] if kind == "submit" else LANGS[l]["thanks"]) for l in ORDER}
+    lm = re.search(r'<ul class="langmenu__list".*?</ul>', header, re.S)
+    block = lm.group(0)
     for old, new in targets.items():
-        header = header.replace(f'href="{old}"', f'href="{new}"')
+        block = block.replace(f'href="{old}"', f'href="{new}"')
     page = s["submit"] if kind == "submit" else s["thanks"]
-    header = header.replace(' aria-current="page"', "")
-    header = re.sub(rf'(<a href="{re.escape(page)}")', r'\1 aria-current="page"', header, count=1)
+    block = block.replace(' aria-current="page"', "")
+    block = re.sub(rf'(<a href="{re.escape(page)}")', r'\1 aria-current="page"', block, count=1)
+    header = header[:lm.start()] + block + header[lm.end():]
 
     return "\n".join([
         head(lang, s, kind),
