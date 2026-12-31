@@ -16,6 +16,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://horus-hands-h2c.github.io"
 ENDPOINT = "https://formsubmit.co/horushands2025@gmail.com"  # -> alias after activation
+FALLBACK = True  # relay unreachable: show the email route instead of a form that cannot send
 EMAIL = "horushands2025@gmail.com"
 
 LANGS = {
@@ -186,6 +187,25 @@ LANGS = {
     ),
 }
 
+
+FALLBACK_HEAD = {
+    "en": "Send your contribution", "ar": "أرسل مساهمتك", "fr": "Envoyez votre contribution",
+    "zh": "提交您的投稿", "bn": "আপনার অবদান পাঠান",
+}
+
+FALLBACK_TEXT = {
+    "en": ("Send your work by email to horushands2025@gmail.com. The message opens with the details we need; attach your file there, or paste a Drive or WeTransfer link.",
+           "Send by email", "Send a message by email to horushands2025@gmail.com."),
+    "ar": ("أرسل عملك بالبريد إلى horushands2025@gmail.com. تُفتح الرسالة وفيها البيانات التي نحتاجها؛ أرفق ملفك هناك، أو ضع رابط درايف أو ويت رانزفير.",
+           "أرسل بالبريد", "أرسل رسالة بالبريد إلى horushands2025@gmail.com."),
+    "fr": ("Envoyez votre travail par e-mail à horushands2025@gmail.com. Le message s'ouvre avec les informations dont nous avons besoin ; joignez-y votre fichier ou collez un lien Drive ou WeTransfer.",
+           "Envoyer par e-mail", "Envoyez un message par e-mail à horushands2025@gmail.com."),
+    "zh": ("请把作品发到 horushands2025@gmail.com。邮件会带上我们需要的信息；请在邮件中附上文件，或粘贴 Drive 或 WeTransfer 链接。",
+           "通过邮件发送", "请发邮件至 horushands2025@gmail.com。"),
+    "bn": ("আপনার কাজ ইমেইলে পাঠান horushands2025@gmail.com ঠিকানায়। বার্তাটি আমাদের প্রয়োজনীয় তথ্যসহ খুলবে; সেখানে ফাইল সংযুক্ত করুন, অথবা Drive বা WeTransfer লিংক দিন।",
+           "ইমেইলে পাঠান", "ইমেইলে বার্তা পাঠান horushands2025@gmail.com ঠিকানায়।"),
+}
+
 ORDER = ["en", "ar", "fr", "zh", "bn"]
 HLANG = {"en": "en", "ar": "ar", "fr": "fr", "zh": "zh-Hans", "bn": "bn"}
 
@@ -295,32 +315,54 @@ def hidden_fields(s, subject):
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">"""
 
 
+def mailto_panel(s):
+    import urllib.parse
+    lines = [f"{s['f_name']}: ", f"{s['f_email']}: ", f"{s['f_country']}: ", f"{s['f_city']}: ",
+             f"{s['f_type']}: ", f"{s['f_title']}: ", f"{s['f_desc_sources']}: ",
+             f"{s['f_credit']}: ", f"{s['f_link']}: "]
+    body = "\n".join(lines)
+    href = ("mailto:" + EMAIL + "?subject=" + urllib.parse.quote(s["subj"]) +
+            "&body=" + urllib.parse.quote(body))
+    wa = "https://wa.me/201200773801"
+    return f'''    <div class="form form-card">
+      <p class="form__hint">{esc(s["fallback_note"])}</p>
+      <div class="form__actions">
+        <a class="btn" href="{href}">{esc(s["fallback_btn"])}</a>
+        <a class="btn" href="{wa}">WhatsApp</a>
+      </div>
+    </div>'''
+
+
 def submit_main(lang, s):
     f = []
-    f.append(f'    <h2 class="title">{esc(s["form_h"])}</h2>\n    <div class="rule"></div>')
-    f.append(f'''    <form class="form form-card" action="{ENDPOINT}" method="POST" enctype="multipart/form-data"
+    heading = FALLBACK_HEAD[lang] if FALLBACK else s["form_h"]
+    f.append(f'    <h2 class="title">{esc(heading)}</h2>\n    <div class="rule"></div>')
+    if FALLBACK:
+        f.append(mailto_panel(s))
+    else:
+        f.append(f'''    <form class="form form-card" action="{ENDPOINT}" method="POST" enctype="multipart/form-data"
           onsubmit="this.elements['_replyto'].value=this.elements['Email'].value;">
 {hidden_fields(s, s['subj'])}''')
-    f.append(row(s["f_name"], "s-name", "Name"))
-    f.append(row(s["f_email"], "s-email", "Email", typ="email"))
-    f.append('      <div class="form__row form__row--two">')
-    f.append(row(s["f_country"], "s-country", "Country").replace("\n      ", "\n        "))
-    f.append(row(s["f_city"], "s-city", "City").replace("\n      ", "\n        "))
-    f.append('      </div>')
-    opts = "\n".join(f'          <option value="{esc(c)}">{esc(c)}</option>' for c in s["types"])
-    f.append(f'''      <div class="form__row">
+        f.append(row(s["f_name"], "s-name", "Name"))
+        f.append(row(s["f_email"], "s-email", "Email", typ="email"))
+        f.append('      <div class="form__row form__row--two">')
+        f.append(row(s["f_country"], "s-country", "Country").replace("\n      ", "\n        "))
+        f.append(row(s["f_city"], "s-city", "City").replace("\n      ", "\n        "))
+        f.append('      </div>')
+        opts = "\n".join(f'          <option value="{esc(c)}">{esc(c)}</option>' for c in s["types"])
+        f.append(f'''      <div class="form__row">
         <label for="s-type">{esc(s['f_type'])} <span class="form__req">*</span></label>
         <select id="s-type" name="Contribution type" required>
           <option value="">—</option>
 {opts}
         </select>
       </div>''')
-    f.append(row(s["f_title"], "s-title", "Title"))
-    f.append(area(s["f_desc_sources"], "s-desc", "Description and sources", rows=8, hint=s["hint_desc_sources"]))
-    f.append(row(s["f_credit"], "s-credit", "Credit name", hint=s["hint_credit"]))
-    f.append(row(s["f_file"], "s-file", "Attachment", typ="file", required=False, hint=s["hint_file"]))
-    f.append(row(s["f_link"], "s-link", "File link", typ="url", required=False, hint=s["hint_link"]))
-    f.append(f'''      <label class="form__check">
+        f.append(row(s["f_title"], "s-title", "Title"))
+        f.append(area(s["f_desc_sources"], "s-desc", "Description and sources", rows=8, hint=s["hint_desc_sources"]))
+        f.append(row(s["f_credit"], "s-credit", "Credit name", hint=s["hint_credit"]))
+        f.append(row(s["f_file"], "s-file", "Attachment", typ="file", required=False, hint=s["hint_file"]))
+        f.append(row(s["f_link"], "s-link", "File link", typ="url", required=False, hint=s["hint_link"]))
+        f.append(f'''      <label class="form__check">
         <input type="checkbox" name="Consent" value="confirmed" required>
         <span>{esc(s['consent'])}</span>
       </label>
@@ -330,7 +372,7 @@ def submit_main(lang, s):
       </div>
     </form>''')
 
-    intro = s["intro"][0] + " " + s["intro"][1] + f'<a href="mailto:{EMAIL}">{EMAIL}</a>' + s["or_email"]
+    intro = s["intro"][0] if FALLBACK else (s["intro"][0] + " " + s["intro"][1] + f'<a href="mailto:{EMAIL}">{EMAIL}</a>' + s["or_email"])
     return "\n".join([
         '<section class="page-hero">',
         '<div class="wrap">',
@@ -366,6 +408,17 @@ def thanks_main(lang, s):
 
 
 def contact_form(lang, s):
+    import urllib.parse
+    if FALLBACK:
+        href = "mailto:" + EMAIL + "?subject=" + urllib.parse.quote(s["subj_contact"])
+        return "\n".join([
+            f'<h2 class="title">{esc(s["contact_form_h"])}</h2>', '<div class="rule"></div>',
+            '<div class="form form-card">',
+            f'  <p class="form__hint">{esc(s["fallback_contact"])}</p>',
+            f'  <div class="form__actions"><a class="btn" href="{href}">{esc(s["fallback_btn"])}</a>'
+            f'<a class="btn" href="https://wa.me/201200773801">WhatsApp</a></div>',
+            '</div>',
+        ])
     f = [f'<h2 class="title">{esc(s["contact_form_h"])}</h2>', '<div class="rule"></div>',
          f'''<form class="form form-card" action="{ENDPOINT}" method="POST"
       onsubmit="this.elements['_replyto'].value=this.elements['Email'].value;">
@@ -402,6 +455,7 @@ def patch_contact(lang, s):
 def main():
     for lang in ORDER:
         s = LANGS[lang]
+        s["fallback_note"], s["fallback_btn"], s["fallback_contact"] = FALLBACK_TEXT[lang]
         (ROOT / s["submit"]).write_text(shell(lang, s, submit_main(lang, s), "submit"), encoding="utf-8")
         (ROOT / s["thanks"]).write_text(shell(lang, s, thanks_main(lang, s), "thanks"), encoding="utf-8")
         print("built", s["submit"], "and", s["thanks"])
