@@ -761,6 +761,7 @@ body.ar .footer__col a:hover{ text-decoration:underline; }
 }
 
 @media (max-width:759px){
+  .stories__rail{ margin:0; padding:0 0 6px; }
   .story{ flex:0 0 100%; }
   .story__dots{ display:flex; }
 }
