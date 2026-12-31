@@ -46,7 +46,7 @@
   width:44px; height:44px; border-radius:4px; flex:0 0 auto;
   object-fit:contain;
 }
-.ah-headtext{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.ah-headtext{ display:flex; flex-direction:column; gap:3px; min-width:0; flex:1 1 auto; }
 .ah-title{
   font-family:var(--serif-head); font-weight:500;
   font-size:23px; line-height:1.05; margin:0; color:var(--gold);
