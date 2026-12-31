@@ -22,7 +22,7 @@
       welcome: 'Ask about Egypt\u2019s history, monuments, museums, or planning a visit. Every answer comes with its sources.',
       ph: 'Ask Horus anything about Egypt...', send: 'Send',
       thinking: 'Horus is thinking...', sources: 'SOURCES',
-      copy: 'Copy', copied: 'Copied',
+      copy: 'Copy', copied: 'Copied', noSource: 'No source was cited for this answer.',
       conf: { established: 'Confirmed', disputed: 'Disputed', unverified: 'Unverified' },
       errLimit: 'You have used today\u2019s questions. Come back tomorrow.',
       errBusy: 'The assistant is at its limit right now. Try again in a little while.',
@@ -38,7 +38,7 @@
       welcome: 'اسأل عن تاريخ مصر وآثارها ومتاحفها، أو عن تنظيم زيارة. كل إجابة معاها مصادرها.',
       ph: 'اسأل حورس عن أي حاجة في مصر...', send: 'إرسال',
       thinking: 'حورس بيفكر...', sources: 'المصادر',
-      copy: 'نسخ', copied: 'اتنسخ',
+      copy: 'نسخ', copied: 'اتنسخ', noSource: 'الإجابة دي من غير مصدر مذكور.',
       conf: { established: 'مؤكد', disputed: 'متنازع عليه', unverified: 'غير مؤكد' },
       errLimit: 'خلصت أسئلة النهاردة. ارجع بكرة.',
       errBusy: 'المساعد على آخره دلوقتي. حاول تاني بعد شوية.',
@@ -54,7 +54,7 @@
       welcome: 'Frag nach Geschichte, Denkm\u00e4lern, Museen oder der Planung einer Reise. Jede Antwort kommt mit ihren Quellen.',
       ph: 'Frag Horus alles \u00fcber \u00c4gypten...', send: 'Senden',
       thinking: 'Horus denkt nach...', sources: 'QUELLEN',
-      copy: 'Kopieren', copied: 'Kopiert',
+      copy: 'Kopieren', copied: 'Kopiert', noSource: 'Für diese Antwort wurde keine Quelle genannt.',
       conf: { established: 'Best\u00e4tigt', disputed: 'Umstritten', unverified: 'Unbest\u00e4tigt' },
       errLimit: 'Du hast die Fragen f\u00fcr heute aufgebraucht. Komm morgen wieder.',
       errBusy: 'Der Assistent ist gerade ausgelastet. Versuche es sp\u00e4ter erneut.',
@@ -114,6 +114,11 @@
       home: 'index.html', history: 'history.html', photography: 'photography.html'
     }
   };
+
+  /* the three translations written after the table, to keep the escapes readable */
+  T.fr.noSource = 'Aucune source n’a été citée pour cette réponse.';
+  T.zh.noSource = '此回答未标注来源。';
+  T.bn.noSource = 'এই উত্তরে কোনো সূত্র উল্লেখ করা হয়নি।';
 
   function lang(x) { return T[x] ? x : 'en'; }
   function siteLang() { return lang((document.documentElement.lang || 'en').toLowerCase().slice(0, 2)); }
@@ -341,9 +346,11 @@
       a.appendChild(body(d.answer));
 
       var srcs = (d.sources || []).filter(function (x) { return x && safeUrl(x.url); });
+      /* the sources block is always present: an answer without a citation says so
+         rather than looking as if it simply has no sources */
+      var box = el('div', 'ah-src');
+      box.appendChild(el('h4', null, s.sources));
       if (srcs.length) {
-        var box = el('div', 'ah-src');
-        box.appendChild(el('h4', null, s.sources));
         var ol = el('ol');
         srcs.forEach(function (x) {
           var li = el('li');
@@ -354,8 +361,10 @@
           ol.appendChild(li);
         });
         box.appendChild(ol);
-        a.appendChild(box);
+      } else {
+        box.appendChild(el('p', 'ah-nosrc', s.noSource));
       }
+      a.appendChild(box);
 
       var meta = el('div', 'ah-meta');
       var copy = el('button', 'ah-copy', s.copy);

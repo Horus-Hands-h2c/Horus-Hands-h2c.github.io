@@ -285,3 +285,9 @@
   color:var(--gold); text-decoration:none;
 }
 .ah-standalone-actions a:hover{ text-decoration:underline; text-underline-offset:4px; }
+
+.ah-src .ah-nosrc{
+  margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.5;
+  color:rgba(239,230,210,.55);
+}
+.ah-panel[dir="rtl"] .ah-src .ah-nosrc{ font-family:"IBM Plex Sans Arabic", var(--sans); }
