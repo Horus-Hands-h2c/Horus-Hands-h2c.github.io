@@ -58,6 +58,10 @@ a{ color:inherit; }
    should fill the rail so no card is cut at the screen edge. */
 html{ scroll-padding-top:96px; }
 [id]{ scroll-margin-top:96px; }
+@media (min-width:1000px){
+  html{ scroll-padding-top:116px; }
+  [id]{ scroll-margin-top:116px; }
+}
 
 .bar{
   display:flex; align-items:center; gap:18px;
