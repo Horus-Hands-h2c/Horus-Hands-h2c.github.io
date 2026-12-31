@@ -72,6 +72,9 @@ def main():
     text = re.sub(r'<link rel="canonical" href="[^"]*">',
                   f'<link rel="canonical" href="https://horus-hands-h2c.github.io/{filenames(slug)[lang]}">\n{hreflang(slug)}',
                   text, count=1)
+    text = re.sub(r'<meta property="og:url" content="[^"]*">',
+                  f'<meta property="og:url" content="https://horus-hands-h2c.github.io/{filenames(slug)[lang]}">',
+                  text, count=1)
     text = text.replace('<link rel="stylesheet" href="ask-horus.css">',
                         '<link rel="stylesheet" href="lang-menu.css">\n'
                         '<link rel="stylesheet" href="lang-fonts.css">\n'
