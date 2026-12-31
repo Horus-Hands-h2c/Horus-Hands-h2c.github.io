@@ -7,7 +7,11 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = window.AH_ENDPOINT || 'https://askhorus.horushands.workers.dev/ask-web';
+  /* Bridge: the site talks to /ask, the endpoint the app already uses, until the
+     version of the Worker that serves /ask-web (per-visitor cap + global ceiling)
+     is deployed. The request body and the response shape are identical, so the
+     switch back is this one string. */
+  var ENDPOINT = window.AH_ENDPOINT || 'https://askhorus.horushands.workers.dev/ask';
   var ICON = 'ask-horus-icon.png';          /* her logo: nav size */
   var MARK = 'ask-horus-mark.png';          /* her logo: panel header size */
   var LANGS = ['ar', 'en', 'de', 'fr', 'zh', 'bn'];
