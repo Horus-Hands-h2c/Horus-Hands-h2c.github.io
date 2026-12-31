@@ -12,9 +12,16 @@
 <meta property="og:url" content="https://horus-hands-h2c.github.io/contact.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://horus-hands-h2c.github.io/contact.html">
+<link rel="alternate" hreflang="en" href="https://horus-hands-h2c.github.io/contact.html">
+<link rel="alternate" hreflang="ar" href="https://horus-hands-h2c.github.io/ar-contact.html">
+<link rel="alternate" hreflang="fr" href="https://horus-hands-h2c.github.io/fr-contact.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://horus-hands-h2c.github.io/zh-contact.html">
+<link rel="alternate" hreflang="bn" href="https://horus-hands-h2c.github.io/bn-contact.html">
+<link rel="alternate" hreflang="x-default" href="https://horus-hands-h2c.github.io/contact.html">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lang-menu.css">
 <link rel="stylesheet" href="ask-horus.css">
 </head>
 <body class="page">
@@ -41,11 +48,20 @@
       <a href="contribute.html">Contributor Guidelines</a>
     </div>
 
-    <a class="lang-pill" href="ar-contact.html" hreflang="ar" aria-label="العربية">
-      <svg class="flag" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="uk"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#uk)"><rect width="24" height="24" fill="#012169"/><path d="M0 0l24 24M24 0L0 24" stroke="#fff" stroke-width="5"/><path d="M0 0l24 24M24 0L0 24" stroke="#C8102E" stroke-width="2.4"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="8"/><path d="M12 0v24M0 12h24" stroke="#C8102E" stroke-width="4.6"/></g></svg>
-      <span>EN</span>
-      <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#1c1b19" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </a>
+    <div class="langmenu">
+      <button class="langmenu__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language: English">
+        <svg class="langmenu__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 9h17.6M3.2 15h17.6"/><path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/></svg>
+        <span class="langmenu__code">EN</span>
+        <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#1c1b19" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="langmenu__list" hidden>
+        <li><a href="contact.html" hreflang="en" lang="en" aria-current="page">English</a></li>
+        <li><a href="ar-contact.html" hreflang="ar" lang="ar">العربية</a></li>
+        <li><a href="fr-contact.html" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="zh-contact.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></li>
+        <li><a href="bn-contact.html" hreflang="bn" lang="bn">বাংলা</a></li>
+      </ul>
+    </div>
 
     <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')==='true'?'false':'true');document.getElementById('mobile-nav').classList.toggle('open');">
       <span></span>
@@ -117,6 +133,7 @@
   <p class="footer__legal">By creating an account, you confirm that you are at least 13 years old, or that a parent or guardian has approved your use of this site.</p>
 </footer>
 
+<script src="lang-menu.js" defer></script>
 <script src="ask-horus.js" defer></script>
 </body>
 </html>
