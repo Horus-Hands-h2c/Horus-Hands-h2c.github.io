@@ -265,15 +265,15 @@
 
 /* The nav now carries one more item. Below 1800px the bar needs a little less
    air, or the last links run past the right edge. Nothing is removed: every
-   item stays in the bar, only the gaps and a point of type size come down, and
-   the full sizes return on screens wider than 1800px. */
+   item stays in the bar, only the gaps and a point or two of type size come
+   down (scaling with the window), and the full sizes return above 2200px. */
 .ah-navlink span{ text-transform:none; letter-spacing:.02em; }
-@media (min-width:1280px) and (max-width:1799px){
-  .bar{ gap:12px; padding:0 12px 0 10px; }
-  .nav{ gap:16px; }
-  .nav a{ font-size:15px; letter-spacing:.02em; }
-  .header-actions{ gap:13px; margin-inline-start:14px; }
-  .header-actions a{ font-size:15px; }
+@media (min-width:1280px) and (max-width:2199px){
+  .bar{ gap:clamp(9px,0.75vw,14px); padding:0 10px 0 8px; }
+  .nav{ gap:clamp(10px,0.9vw,18px); }
+  .nav a{ font-size:clamp(13px,0.88vw,15px); letter-spacing:.02em; }
+  .header-actions{ gap:clamp(8px,0.7vw,12px); margin-inline-start:clamp(8px,0.8vw,14px); }
+  .header-actions a{ font-size:clamp(13px,0.88vw,15px); }
 }
 @media (min-width:1000px) and (max-width:1279px){
   .bar{ gap:12px; padding:0 12px 0 10px; }
