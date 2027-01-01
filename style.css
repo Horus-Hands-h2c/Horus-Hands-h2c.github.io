@@ -183,6 +183,15 @@ main{ display:flex; flex-direction:column; }
 }
 .btn:hover{ background:#c9a432; border-color:#c9a432; }
 
+/* the quiet second action, beside a main button */
+.btn--quiet{ background:transparent; color:var(--gold); border-color:rgba(212,175,55,.55); }
+.btn--quiet:hover{ background:rgba(212,175,55,.12); border-color:var(--gold); }
+.gcard__actions{
+  display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+  margin-top:8px;
+}
+.gcard__actions .btn{ margin-top:0; }
+
 /* ---------------------------------------------------------
    Hero
    --------------------------------------------------------- */
