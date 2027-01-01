@@ -485,7 +485,7 @@
           /* no widget on the page (script blocked): send without a token and let
              the Worker answer; otherwise wait up to ~3s for the check to pass */
           if (!hasTurnstileWidget(panel)) { done(''); return; }
-          if (++tries > 20) { done(null); return; }
+          if (++tries > 80) { done(null); return; }   /* up to ~12s: the managed check can take a few seconds */
           setTimeout(poll, 150);
         })();
       }
