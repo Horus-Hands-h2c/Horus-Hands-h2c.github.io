@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-thanks="fr-submitted.html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,9 +83,80 @@
 </section>
 <section class="page-section page-section--olive">
 <div class="wrap">
-<div class="prose"><p>Envoyez un article ou une photographie à Horus Hands. Chaque publication indique son pays, sa civilisation et sa source.</p></div>
-    <h2 class="title">Envoyez votre contribution</h2>
+<div class="prose"><p>Envoyez un article ou une photographie à Horus Hands. Chaque publication indique son pays, sa civilisation et sa source. Si le formulaire ne vous convient pas, écrivez-nous à <a href="mailto:horushands2025@gmail.com">horushands2025@gmail.com</a>.</p></div>
+    <h2 class="title">Formulaire de contribution</h2>
     <div class="rule"></div>
+    <form class="form form-card" data-relay novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form__row">
+        <label for="s-name">Votre nom <span class="form__req">*</span></label>
+        <input id="s-name" type="text" name="Name" required>
+      </div>
+
+      <div class="form__row">
+        <label for="s-email">E-mail <span class="form__req">*</span></label>
+        <input id="s-email" type="email" name="Email" required>
+      </div>
+
+      <div class="form__row form__row--two">
+      <div class="form__row">
+          <label for="s-country">Pays</label>
+          <input id="s-country" type="text" name="Country">
+        </div>
+
+      <div class="form__row">
+          <label for="s-city">Ville</label>
+          <input id="s-city" type="text" name="City">
+        </div>
+
+      </div>
+      <div class="form__row">
+        <label for="s-type">Type de contribution</label>
+        <select id="s-type" name="Contribution type">
+          <option value="">—</option>
+          <option value="Histoire">Histoire</option>
+          <option value="Photographie">Photographie</option>
+        </select>
+      </div>
+      <div class="form__row">
+        <label for="s-title">Titre <span class="form__req">*</span></label>
+        <input id="s-title" type="text" name="Title" required>
+      </div>
+
+      <div class="form__row">
+        <label for="s-desc">Description et sources <span class="form__req">*</span></label>
+        <textarea id="s-desc" name="Description and sources" rows="8" required></textarea>
+        <p class="form__hint">Dites ce que le travail couvre et citez ses sources : ouvrages, articles scientifiques, registres de musées, archives ou sites.</p>
+      </div>
+
+      <div class="form__row">
+        <label for="s-credit">Nom à afficher</label>
+        <input id="s-credit" type="text" name="Credit name">
+        <p class="form__hint">Le nom sous lequel nous publions, si le travail est publié.</p>
+      </div>
+
+      <div class="form__row">
+        <label for="s-file">Joindre votre fichier (facultatif)</label>
+        <input id="s-file" type="file" name="Attachment">
+        <p class="form__hint">JPG, PNG, GIF, WebP, HEIC, PDF, DOCX ou texte brut, jusqu&#x27;à 10 Mo pour un seul fichier. Les anciens fichiers .doc ne sont pas acceptés : envoyez-les en lien ou enregistrez-les en DOCX.</p>
+      </div>
+
+      <div class="form__row">
+        <label for="s-link">Lien vers des fichiers plus lourds (facultatif)</label>
+        <input id="s-link" type="url" name="File link">
+        <p class="form__hint">Au-delà de 10 Mo, collez un lien Drive ou WeTransfer.</p>
+      </div>
+
+      <label class="form__check">
+        <input type="checkbox" name="Consent" value="confirmed" required>
+        <span>Je confirme que ce travail est le mien, ou que j&#x27;ai l&#x27;autorisation de la personne qui l&#x27;a réalisé. Le crédit reste le mien, tel que je l&#x27;indique ci-dessus. L&#x27;envoi ne transfère pas la propriété : il permet à Horus Hands de publier le travail avec ce crédit.</span>
+      </label>
+      <p class="form__privacy">Avant d&#x27;envoyer : les informations ci-dessus et tout fichier joint vont au compte Google de Horus Hands. Ils sont conservés dans un dossier privé de Drive et remis dans la boîte de Horus Hands. Envoyer n&#x27;est pas publier : rien n&#x27;est publié sauf si nous choisissons de le publier, et dans ce cas sous le nom de crédit que vous avez indiqué.</p>
+      <p class="form__note" id="relay-note" hidden></p>
+      <div class="form__actions">
+        <button class="btn" type="submit">Envoyer la contribution</button>
+      </div>
+    </form>
     <div class="form form-card">
       <p class="form__hint">Envoyez votre travail par e-mail à horushands2025@gmail.com. Le message s&#x27;ouvre avec les informations dont nous avons besoin ; joignez-y votre fichier ou collez un lien Drive ou WeTransfer.</p>
       <div class="form__actions">
@@ -132,6 +203,8 @@
 
   <p class="footer__legal">En créant un compte, vous confirmez avoir au moins 13 ans, ou qu'un parent ou tuteur a approuvé votre utilisation de ce site.</p>
 </footer>
+<script>window.HORUS_SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzxrZgJIvO5m7-2CIOa03UhVvetlG4UFCIY8Gu-u9axscXsQKZHpamn2pdIiTL7NywDqg/exec";</script>
+<script src="form-submit.js" defer></script>
 <script src="lang-menu.js" defer></script>
 <script src="ask-horus.js?v=20261231" defer></script>
 </body>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans" dir="ltr">
+<html lang="zh-Hans" dir="ltr" data-thanks="zh-submitted.html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,9 +83,80 @@
 </section>
 <section class="page-section page-section--olive">
 <div class="wrap">
-<div class="prose"><p>把文章或照片发送给荷鲁斯之手。我们发表的每一件作品都会注明其国家、文明与来源。</p></div>
-    <h2 class="title">提交您的投稿</h2>
+<div class="prose"><p>把文章或照片发送给荷鲁斯之手。我们发表的每一件作品都会注明其国家、文明与来源。 如果表单不便，请发邮件至 <a href="mailto:horushands2025@gmail.com">horushands2025@gmail.com</a>。</p></div>
+    <h2 class="title">投稿表单</h2>
     <div class="rule"></div>
+    <form class="form form-card" data-relay novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="form__row">
+        <label for="s-name">您的姓名 <span class="form__req">*</span></label>
+        <input id="s-name" type="text" name="Name" required>
+      </div>
+
+      <div class="form__row">
+        <label for="s-email">电子邮箱 <span class="form__req">*</span></label>
+        <input id="s-email" type="email" name="Email" required>
+      </div>
+
+      <div class="form__row form__row--two">
+      <div class="form__row">
+          <label for="s-country">国家</label>
+          <input id="s-country" type="text" name="Country">
+        </div>
+
+      <div class="form__row">
+          <label for="s-city">城市</label>
+          <input id="s-city" type="text" name="City">
+        </div>
+
+      </div>
+      <div class="form__row">
+        <label for="s-type">投稿类型</label>
+        <select id="s-type" name="Contribution type">
+          <option value="">—</option>
+          <option value="历史">历史</option>
+          <option value="摄影">摄影</option>
+        </select>
+      </div>
+      <div class="form__row">
+        <label for="s-title">标题 <span class="form__req">*</span></label>
+        <input id="s-title" type="text" name="Title" required>
+      </div>
+
+      <div class="form__row">
+        <label for="s-desc">说明与来源 <span class="form__req">*</span></label>
+        <textarea id="s-desc" name="Description and sources" rows="8" required></textarea>
+        <p class="form__hint">说明作品涵盖的内容，并列出其来源：书籍、论文、博物馆记录、档案或网站。</p>
+      </div>
+
+      <div class="form__row">
+        <label for="s-credit">署名</label>
+        <input id="s-credit" type="text" name="Credit name">
+        <p class="form__hint">作品发表时使用的名字。</p>
+      </div>
+
+      <div class="form__row">
+        <label for="s-file">附上您的文件（可选）</label>
+        <input id="s-file" type="file" name="Attachment">
+        <p class="form__hint">JPG、PNG、GIF、WebP、HEIC、PDF、DOCX 或纯文本，单个文件不超过 10MB。旧版 .doc 文件不予接收：请提供链接或另存为 DOCX。</p>
+      </div>
+
+      <div class="form__row">
+        <label for="s-link">较大文件的链接（可选）</label>
+        <input id="s-link" type="url" name="File link">
+        <p class="form__hint">超过 10MB 的文件，请粘贴 Drive 或 WeTransfer 链接。</p>
+      </div>
+
+      <label class="form__check">
+        <input type="checkbox" name="Consent" value="confirmed" required>
+        <span>我确认本作品为我本人创作，或已获得作者许可。署名权仍归我，按上方填写的名字署名。提交并不转让所有权：它授权荷鲁斯之手以该署名发表作品。</span>
+      </label>
+      <p class="form__privacy">发送前请知悉：以上信息及所附文件会进入荷鲁斯之手的 Google 账户，保存在私密的 Drive 文件夹中，并送达荷鲁斯之手的收件箱。提交不等于发表：除非我们决定发表，否则不会公开；发表时使用您填写的署名。</p>
+      <p class="form__note" id="relay-note" hidden></p>
+      <div class="form__actions">
+        <button class="btn" type="submit">发送投稿</button>
+      </div>
+    </form>
     <div class="form form-card">
       <p class="form__hint">请把作品发到 horushands2025@gmail.com。邮件会带上我们需要的信息；请在邮件中附上文件，或粘贴 Drive 或 WeTransfer 链接。</p>
       <div class="form__actions">
@@ -132,6 +203,8 @@
 
   <p class="footer__legal">创建账户即表示你确认已满 13 岁，或已获得父母或监护人对你使用本网站的同意。</p>
 </footer>
+<script>window.HORUS_SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzxrZgJIvO5m7-2CIOa03UhVvetlG4UFCIY8Gu-u9axscXsQKZHpamn2pdIiTL7NywDqg/exec";</script>
+<script src="form-submit.js" defer></script>
 <script src="lang-menu.js" defer></script>
 <script src="ask-horus.js?v=20261231" defer></script>
 </body>

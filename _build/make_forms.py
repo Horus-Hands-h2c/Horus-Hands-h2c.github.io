@@ -21,8 +21,8 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://horus-hands-h2c.github.io"
-ENDPOINT = ""  # her Apps Script web app URL, ends in /exec
-FALLBACK = True  # no endpoint yet: show the email route instead of a form that cannot send
+ENDPOINT = "https://script.google.com/macros/s/AKfycbzxrZgJIvO5m7-2CIOa03UhVvetlG4UFCIY8Gu-u9axscXsQKZHpamn2pdIiTL7NywDqg/exec"  # her Apps Script web app URL, ends in /exec
+FALLBACK = False  # endpoint wired; the panel stays alongside until the live test passes
 PANEL_ALONGSIDE = True  # while the relay is being tested, keep the email route visible too
 EMAIL = "horushands2025@gmail.com"
 
