@@ -271,26 +271,40 @@
     if (!slot) return;
     slot.setAttribute('data-sitekey', TURNSTILE_SITEKEY);
     loadTurnstile(function () {
-      if (!turnstileReady() || slot._ahWidget != null) return;
+      if (!turnstileReady() || slot._ahMounted) return;
       try {
+        /* this Turnstile build returns no widget id, so the slot keeps its own flag
+           and the token is read without an id (one widget per panel) */
         slot._ahWidget = window.turnstile.render(slot, {
           sitekey: TURNSTILE_SITEKEY,
           theme: 'dark',
           size: 'flexible',
           language: langCode
         });
+        slot._ahMounted = true;
       } catch (e) {}
     });
   }
+  function hasTurnstileWidget(panel) {
+    var slot = panel && panel.querySelector('.ah-turnstile');
+    if (!slot || !turnstileReady()) return false;
+    return !!(slot._ahMounted || slot.querySelector('input[name="cf-turnstile-response"]'));
+  }
   function turnstileToken(panel) {
     var slot = panel && panel.querySelector('.ah-turnstile');
-    if (!slot || slot._ahWidget == null || !turnstileReady()) return '';
-    try { return window.turnstile.getResponse(slot._ahWidget) || ''; } catch (e) { return ''; }
+    if (!slot || !turnstileReady()) return '';
+    try {
+      return (slot._ahWidget != null ? window.turnstile.getResponse(slot._ahWidget)
+                                    : window.turnstile.getResponse()) || '';
+    } catch (e) { return ''; }
   }
   function resetTurnstile(panel) {
     var slot = panel && panel.querySelector('.ah-turnstile');
-    if (!slot || slot._ahWidget == null || !turnstileReady()) return;
-    try { window.turnstile.reset(slot._ahWidget); } catch (e) {}
+    if (!slot || !turnstileReady()) return;
+    try {
+      if (slot._ahWidget != null) window.turnstile.reset(slot._ahWidget);
+      else window.turnstile.reset();
+    } catch (e) {}
   }
 
   /* ---------- answer formatting (no HTML from the model is trusted) ---------- */
@@ -468,10 +482,9 @@
         (function poll() {
           var token = turnstileToken(panel);
           if (token) { done(token); return; }
-          var slot = panel.querySelector('.ah-turnstile');
           /* no widget on the page (script blocked): send without a token and let
              the Worker answer; otherwise wait up to ~3s for the check to pass */
-          if (!slot || slot._ahWidget == null) { done(''); return; }
+          if (!hasTurnstileWidget(panel)) { done(''); return; }
           if (++tries > 20) { done(null); return; }
           setTimeout(poll, 150);
         })();
