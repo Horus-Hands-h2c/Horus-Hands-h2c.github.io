@@ -400,13 +400,13 @@
     var sendBtn = el('button', 'ah-send');
     sendBtn.type = 'submit'; sendBtn.setAttribute('aria-label', s.send);
     sendBtn.appendChild(icon('send'));
-    form.appendChild(input); form.appendChild(sendBtn);
-    panel.appendChild(form);
-
-    /* the captcha slot: empty and inert until the sitekey is set */
+    /* the captcha slot sits above the question box, where the eye lands first */
     var tsSlot = el('div', 'ah-turnstile');
     tsSlot.setAttribute('data-sitekey', TURNSTILE_SITEKEY);
     panel.appendChild(tsSlot);
+
+    form.appendChild(input); form.appendChild(sendBtn);
+    panel.appendChild(form);
 
     var priv = el('p', 'ah-privacy', s.privacy);
     panel.appendChild(priv);

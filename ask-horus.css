@@ -208,7 +208,7 @@
 }
 
 /* the captcha slot: stays empty until the sitekey is set */
-.ah-turnstile{ display:flex; justify-content:center; padding:0 15px; }
+.ah-turnstile{ display:flex; justify-content:center; padding:10px 15px 2px; }
 .ah-turnstile:empty{ display:none; }
 
 /* privacy notice, under the question box */
@@ -230,6 +230,11 @@ a.nav-ask .ah-navicon{
 a.nav-ask span{ text-transform:none; letter-spacing:.02em; }
 
 /* ---- bottom bar, the app's four items ---- */
+/* Cloudflare draws its badge at the widget's corner; the panel keeps a strip of
+   room under the bottom bar so the badge never lands on the page behind it */
+.ah-panel--page{ padding-bottom:0; }
+.ah-panel--page .ah-bottom{ margin-bottom:22px; }
+
 .ah-bottom{
   display:flex; justify-content:space-around; align-items:center;
   padding:7px 4px 9px; background:#1c2517;
