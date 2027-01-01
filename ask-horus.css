@@ -30,7 +30,7 @@
   overflow:hidden;
 }
 .ah-panel--page{
-  width:min(760px,100%); margin:0 auto; height:calc(100vh - 84px);
+  width:min(760px,100%); margin:0 auto; height:calc(100vh - 104px);
   box-shadow:none; border:1px solid rgba(212,175,55,.22);
   border-radius:18px 18px 0 0;
 }
@@ -207,6 +207,28 @@
   text-align:center;
 }
 
+/* the captcha slot: stays empty until the sitekey is set */
+.ah-turnstile{ display:flex; justify-content:center; padding:0 15px; }
+.ah-turnstile:empty{ display:none; }
+
+/* privacy notice, under the question box */
+.ah-privacy{
+  margin:0; padding:9px 15px 3px; background:var(--olive);
+  font-family:var(--sans); font-size:11px; line-height:1.5;
+  color:rgba(239,230,210,.62); text-align:center;
+}
+.ah-panel[dir="rtl"] .ah-privacy{ text-align:center; }
+
+/* the static nav entry, styled like the one the script used to add */
+a.nav-ask{ display:inline-flex; align-items:center; gap:9px; }
+a.nav-ask .ah-navicon{
+  width:30px; height:30px; border-radius:4px;
+  object-fit:contain; flex:0 0 auto;
+}
+.mobile-nav a.nav-ask{ gap:10px; }
+.mobile-nav a.nav-ask .ah-navicon{ width:26px; height:26px; }
+a.nav-ask span{ text-transform:none; letter-spacing:.02em; }
+
 /* ---- bottom bar, the app's four items ---- */
 .ah-bottom{
   display:flex; justify-content:space-around; align-items:center;
@@ -258,7 +280,7 @@
 
 @media (max-width:700px){
   .ah-panel{ width:100%; }
-  .ah-panel--page{ height:calc(100vh - 84px); border-radius:0; border:0; }
+  .ah-panel--page{ height:calc(100vh - 96px); border-radius:0; border:0; }
   .ah-title{ font-size:21px; }
   .ah-a{ font-size:14px; }
   /* The kicker is a full phrase in every language, and at phone width the longer
