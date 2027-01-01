@@ -770,6 +770,19 @@ body.ar .footer__col a:hover{ text-decoration:underline; }
   .story__dots{ display:flex; }
 }
 
+
+/* ---- Article pages ---- */
+.article__meta{ font-size:15px; line-height:1.6; color:#cfc6b0; margin:16px 0 0; }
+.article__figure{ margin:0 0 26px; }
+.article__figure img{ display:block; width:100%; height:auto; border-radius:10px; }
+.article__figure figcaption{ font-size:14px; line-height:1.6; color:#6d6b5c; margin-top:10px; }
+.page-section--olive .article__figure figcaption{ color:#cfc6b0; }
+.sources{ max-width:820px; margin:0; padding-inline-start:24px; }
+.sources li{ font-size:16px; line-height:1.7; margin:0 0 14px; }
+.page-section--olive .sources li{ color:#e9e0cc; }
+.sources li a{ color:inherit; text-decoration:underline; text-underline-offset:2px; word-break:break-word; }
+.sources__note{ max-width:820px; font-size:14px; line-height:1.6; color:#cfc6b0; margin:18px 0 0; }
+
 /* ---- Forms: submit, contact ---- */
 .form{ display:grid; gap:20px; max-width:780px; margin-top:30px; }
 .form__row{ display:grid; gap:8px; }
