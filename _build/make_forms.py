@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://horus-hands-h2c.github.io"
 ENDPOINT = "https://script.google.com/macros/s/AKfycbzxrZgJIvO5m7-2CIOa03UhVvetlG4UFCIY8Gu-u9axscXsQKZHpamn2pdIiTL7NywDqg/exec"  # her Apps Script web app URL, ends in /exec
 FALLBACK = False  # endpoint wired; the panel stays alongside until the live test passes
-PANEL_ALONGSIDE = False  # the live test passed: the form stands alone, the email route is on Contact
+PANEL_ALONGSIDE = True  # she has not finished checking the test herself: keep the email route visible
 EMAIL = "horushands2025@gmail.com"
 
 LANGS = {
