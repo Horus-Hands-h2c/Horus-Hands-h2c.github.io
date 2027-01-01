@@ -799,6 +799,12 @@ body.ar .footer__col a:hover{ text-decoration:underline; }
 .form--light label,.form--light .form__hint,.form--light .form__check{ color:#3b3a31; }
 .form-card{ background:rgba(28,27,25,.16); border:1px solid rgba(212,175,55,.28); border-radius:16px; padding:26px 22px; }
 .page-section--cream .form-card{ background:#fffdf6; border-color:rgba(46,58,38,.18); }
+.form__note{
+  margin:14px 0 0; padding:12px 14px; border-radius:10px; font-size:14px; line-height:1.5;
+  border:1px solid transparent;
+}
+.form__note--error{ background:rgba(190,60,60,.14); border-color:rgba(214,96,96,.55); color:#f4d9d9; }
+.form__note--warn{ background:rgba(212,175,55,.14); border-color:rgba(212,175,55,.55); color:#f0e4c4; }
 .form__privacy{
   font-size:14px; line-height:1.6; color:#cfc6b0; border-top:1px solid rgba(212,175,55,.28);
   padding-top:14px; margin:4px 0 0;

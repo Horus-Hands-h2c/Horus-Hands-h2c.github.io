@@ -5,9 +5,15 @@ Run from the site root:  python3 _build/make_forms.py
 Idempotent: re-running rewrites the generated pages and skips a contact page
 that already carries the form.
 
-Endpoint: FormSubmit relay. Until the form is activated the action carries the
-plain inbox address; after activation replace ENDPOINT with the random alias
-FormSubmit issues and re-run.
+Endpoint: the Apps Script relay on the Horus Hands Google account. Its web app
+URL ends in /exec and goes into ENDPOINT below. Until it is set, FALLBACK stays
+True and visitors get the email and WhatsApp panel instead of a form that has
+nowhere to send.
+
+States:
+  FALLBACK True                      panel only (today)
+  FALLBACK False, PANEL_ALONGSIDE    relay form plus the panel, until the live test passes
+  FALLBACK False, panel off          relay form only, after the test passes
 """
 import html
 import pathlib
@@ -15,8 +21,9 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://horus-hands-h2c.github.io"
-ENDPOINT = "https://formsubmit.co/horushands2025@gmail.com"  # -> alias after activation
-FALLBACK = True  # relay unreachable: show the email route instead of a form that cannot send
+ENDPOINT = ""  # her Apps Script web app URL, ends in /exec
+FALLBACK = True  # no endpoint yet: show the email route instead of a form that cannot send
+PANEL_ALONGSIDE = True  # while the relay is being tested, keep the email route visible too
 EMAIL = "horushands2025@gmail.com"
 
 LANGS = {
@@ -225,8 +232,11 @@ def head(lang, s, kind):
         alts = [(HLANG[l], LANGS[l]["thanks"]) for l in ORDER]
         xdef = LANGS["en"]["thanks"]
     alt_lines = "\n".join(f'<link rel="alternate" hreflang="{hl}" href="{BASE}/{f}">' for hl, f in alts)
+    attrs = f'lang="{s["hlang"]}" dir="{s["dir"]}"'
+    if kind == "submit" and ENDPOINT:
+        attrs += f' data-thanks="{s["thanks"]}"'
     return f"""<!doctype html>
-<html lang="{s['hlang']}" dir="{s['dir']}">
+<html {attrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -275,6 +285,7 @@ def shell(lang, s, main_html, kind):
         main_html,
         "</main>",
         footer,
+        *relay_scripts(kind),
         '<script src="lang-menu.js" defer></script>',
         '<script src="ask-horus.js?v=20261231" defer></script>',
         "</body>",
@@ -307,12 +318,16 @@ def area(label, field_id, name, required=True, hint=None, rows=6):
     return out
 
 
+def relay_scripts(kind):
+    """The endpoint and the sender, only on a submit page that has an endpoint."""
+    if kind != "submit" or not ENDPOINT:
+        return []
+    return [f'<script>window.HORUS_SUBMIT_ENDPOINT = "{ENDPOINT}";</script>',
+            '<script src="form-submit.js" defer></script>']
+
+
 def hidden_fields(s, subject):
-    return f"""      <input type="hidden" name="_subject" value="{esc(subject)}">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="{BASE}/{s['thanks']}">
-      <input type="hidden" name="_replyto" value="">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">"""
+    return '      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
 
 
 def mailto_panel(s):
@@ -340,8 +355,7 @@ def submit_main(lang, s):
     if FALLBACK:
         f.append(mailto_panel(s))
     else:
-        f.append(f'''    <form class="form form-card" action="{ENDPOINT}" method="POST" enctype="multipart/form-data"
-          onsubmit="this.elements['_replyto'].value=this.elements['Email'].value;">
+        f.append(f'''    <form class="form form-card" data-relay novalidate>
 {hidden_fields(s, s['subj'])}''')
         f.append(row(s["f_name"], "s-name", "Name"))
         f.append(row(s["f_email"], "s-email", "Email", typ="email"))
@@ -367,10 +381,13 @@ def submit_main(lang, s):
         <span>{esc(s['consent'])}</span>
       </label>
       <p class="form__privacy">{esc(s['privacy'])}</p>
+      <p class="form__note" id="relay-note" hidden></p>
       <div class="form__actions">
         <button class="btn" type="submit">{esc(s['btn'])}</button>
       </div>
     </form>''')
+        if PANEL_ALONGSIDE:
+            f.append(mailto_panel(s))
 
     intro = s["intro"][0] if FALLBACK else (s["intro"][0] + " " + s["intro"][1] + f'<a href="mailto:{EMAIL}">{EMAIL}</a>' + s["or_email"])
     return "\n".join([
@@ -408,48 +425,72 @@ def thanks_main(lang, s):
 
 
 def contact_form(lang, s):
+    """The contact page keeps the email route in every state.
+
+    The relay takes a contribution: name, email, title, description, consent.
+    A contact message has no title or sources, so it would be refused there.
+    Her rule for contact is the project email, with WhatsApp for a quick word.
+    """
     import urllib.parse
-    if FALLBACK:
-        href = "mailto:" + EMAIL + "?subject=" + urllib.parse.quote(s["subj_contact"])
-        return "\n".join([
-            f'<h2 class="title">{esc(s["contact_form_h"])}</h2>', '<div class="rule"></div>',
-            '<div class="form form-card">',
-            f'  <p class="form__hint">{esc(s["fallback_contact"])}</p>',
-            f'  <div class="form__actions"><a class="btn" href="{href}">{esc(s["fallback_btn"])}</a>'
-            f'<a class="btn" href="https://wa.me/201200773801">WhatsApp</a></div>',
-            '</div>',
-        ])
-    f = [f'<h2 class="title">{esc(s["contact_form_h"])}</h2>', '<div class="rule"></div>',
-         f'''<form class="form form-card" action="{ENDPOINT}" method="POST"
-      onsubmit="this.elements['_replyto'].value=this.elements['Email'].value;">
-{hidden_fields(s, s['subj_contact'])}''']
-    f.append(row(s["f_name"], "c-name", "Name"))
-    f.append(row(s["f_email"], "c-email", "Email", typ="email"))
-    f.append(area(s["f_message"], "c-message", "Message", rows=6))
-    f.append(f'''  <p class="form__privacy">{esc(s['privacy'])}</p>
-  <div class="form__actions">
-    <button class="btn" type="submit">{esc(s['btn_contact'])}</button>
-  </div>
-</form>''')
-    return "\n".join(f)
+    href = "mailto:" + EMAIL + "?subject=" + urllib.parse.quote(s["subj_contact"])
+    return "\n".join([
+        f'<h2 class="title">{esc(s["contact_form_h"])}</h2>', '<div class="rule"></div>',
+        '<div class="form form-card">',
+        f'  <p class="form__hint">{esc(s["fallback_contact"])}</p>',
+        f'  <div class="form__actions"><a class="btn" href="{href}">{esc(s["fallback_btn"])}</a>'
+        f'<a class="btn" href="https://wa.me/201200773801">WhatsApp</a></div>',
+        '</div>',
+    ])
+
+
+def fix_contact_cards(h):
+    """The three contact cards are siblings, never nested inside one another.
+
+    A hand edit once left the email card inside the Instagram card, which draws
+    it as a box within a box. This rebuilds the row the way it is meant to read.
+    """
+    m = re.search(r'<div class="contact-cards">.*?</div></div></div>', h, re.S)
+    if not m:
+        return h
+    block = m.group(0)
+    if '</a><div class="contact-card">' in block:
+        block = block.replace('</a><div class="contact-card">', '</a></div><div class="contact-card">', 1)
+        block = block[: -len('</div></div></div>')] + '</div></div>'
+    return h[: m.start()] + block + h[m.end():]
 
 
 def patch_contact(lang, s):
     path = ROOT / s["contact"]
     h = path.read_text(encoding="utf-8")
-    changed = False
+    before = h
+    h = fix_contact_cards(h)
+
     card = (f'<div class="contact-card"><h3>{esc(s["email_label"])}</h3>'
             f'<a href="mailto:{EMAIL}">{EMAIL}</a></div>')
     if f'mailto:{EMAIL}' not in h:
         h = h.replace('</div></div><div class="prose">', card + '</div></div><div class="prose">', 1)
-        changed = True
-    if 'name="_subject"' not in h:
-        block = contact_form(lang, s)
-        h = h.replace('</div>\n\n</div>\n</section>', '</div>\n' + block + '\n\n</div>\n</section>', 1)
-        changed = True
-    if changed:
+
+    # Exactly one "send a message" block: drop every copy, then place one.
+    block = contact_form(lang, s)
+    head = f'<h2 class="title">{esc(s["contact_form_h"])}</h2>\n<div class="rule"></div>\n'
+    panel = re.search(r'<div class="form form-card">.*?</div>\n</div>', block, re.S)
+    h = h.replace(head, "")
+    if panel:
+        h = h.replace(panel.group(0), "")
+    anchor = '</div>\n\n</div>\n</section>'
+    main_end = h.find('</main>')
+    if main_end == -1:
+        main_end = len(h)
+    sec = h.rfind('</section>', 0, main_end)
+    if sec != -1:
+        close = h.rfind('</div>', 0, sec)
+        if close != -1:
+            h = h[:close].rstrip('\n') + '\n' + block + '\n\n' + h[close:]
+
+    if h != before:
         path.write_text(h, encoding="utf-8")
-    return changed
+        return True
+    return False
 
 
 def main():
